@@ -1,0 +1,124 @@
+{
+  "_README": "MARKER-ONLY. Fetched only when a teacher/marker PDF is generated. Never render on the student page.",
+  "activityId": "OLP-T2-F1",
+  "version": "1.0",
+  "explain": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Describes the pattern (runoff rises as impervious cover rises: 20 L at 0%, 55 L at 50%, 90 L at 100% for 100 L) and quotes at least two of the student's own logged results with units.",
+        "accept": "Any two genuine values from the student's own Investigation Record showing the trend, e.g. 20 L at 0% and 90 L at 100%.",
+        "insufficient": "'More paving gives more water' with no figures quoted."
+      },
+      {
+        "marks": 1,
+        "criterion": "Gives a scientific reason: hard (impervious) surfaces prevent water soaking into the soil (infiltration), so less infiltrates and more runs off; planted soil takes water in.",
+        "accept": "Less infiltration, water cannot pass through tarmac or roofs, soil absorbs water. Equivalent wording is fine.",
+        "insufficient": "'Because it is paved' or 'because water runs faster' with no link to infiltration."
+      },
+      {
+        "marks": 1,
+        "criterion": "States whether the evidence supports or contradicts the hypothesis made at the Hypothesis stage, using the evidence to justify the judgement.",
+        "accept": "Either 'supported' or 'not supported' if consistent with the student's own prediction and data. An incorrect hypothesis still earns this mark when the judgement is honest.",
+        "insufficient": "Restating the hypothesis without judging it against results.",
+        "dependsOn": 0
+      }
+    ]
+  },
+  "apply": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "States that replacing tarmac with planted strips would be expected to reduce immediate runoff (more infiltration, less water reaching the drain), consistent with the model's trend.",
+        "accept": "Any clear statement of reduced runoff with a reason such as more soil to absorb water. Quoting model values is welcome but not required.",
+        "insufficient": "'It would be better' or 'it would flood less' with no statement about runoff or infiltration."
+      },
+      {
+        "marks": 1,
+        "criterion": "Links the change to the mechanism: planted strips let water infiltrate and be stored in soil, so a smaller share of the rain becomes immediate runoff.",
+        "accept": "Infiltration, absorption, soil, vegetation. Do not require the word 'infiltration' if the meaning is clear.",
+        "dependsOn": 0
+      },
+      {
+        "marks": 1,
+        "criterion": "Names a sensible missing piece of information before a real recommendation: for example drain and pipe capacity, storm duration, how wet the soil already is, soil type, slope, groundwater or where the drain discharges (runoff volume is not flood risk).",
+        "accept": "Any one valid factor the model leaves out.",
+        "insufficient": "'Do more tests' with no stated variable; or claiming the model proves a flood will or will not happen."
+      }
+    ]
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "key": "knowledge_accuracy",
+        "source": "Auto-marked from the Knowledge Check (auto_marked_score). The teacher does not mark this row."
+      },
+      {
+        "key": "use_of_evidence",
+        "source": "= the Explain question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Explain points achieved: no pattern described with the student's own results, no scientific reason, no judgement against the hypothesis."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Explain points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Explain points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Explain points achieved: pattern with two quoted results, an infiltration-based reason, and a justified judgement on the hypothesis."
+          }
+        ]
+      },
+      {
+        "key": "reasoning",
+        "source": "= the Apply question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Apply points achieved."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Apply points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Apply points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Apply points achieved: reduced runoff stated, an infiltration mechanism, and a valid missing piece of information."
+          }
+        ]
+      },
+      {
+        "key": "communication",
+        "source": "Assessed holistically across the Explain and Apply answers together, independent of and never overlapping the content marks above.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "Too unclear or incomplete for the reasoning to be followed reliably."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Main meaning understandable, but organisation, precision or vocabulary cause problems."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Clear and logical, with appropriate scientific vocabulary (catchment, impervious, infiltration, runoff), precise enough to follow easily. Minor spelling or grammar slips do not cost a mark unless they harm meaning."
+          }
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "modelNote": "Teaching model, synthetic data. With I = impervious fraction and R = rainfall: runoff = R x [0.9I + 0.2(1-I)]; infiltration = R x 0.7(1-I); storage = 0.1R. R=100 L: runoff 20, 55, 90 L at I = 0, 0.5, 1. R=50 L, I=0.5: runoff 27.5, infiltration 17.5, storage 5 L. No evaporation. Runoff volume is not flood risk."
+  },
+  "markingInstructions": "Mark ONLY the two constructed responses, using the point-by-point marking scheme for each (award each point independently unless it states a dependsOn, in which case award it only if the point it depends on was also awarded) and the rubric level descriptors, which restate the same points as bands. Each rubric row's 'source' states which question's marks it equals; never award a criterion's marks a second time. Check the student's quoted values against their own Investigation Record and the reference values above. Accept scientifically valid alternative wording. Do not penalise spelling unless meaning is unclear. Copy the auto-marked score as given. Return: total score, score by criterion, one strength, one correction, one next step. Keep feedback under 80 words."
+}

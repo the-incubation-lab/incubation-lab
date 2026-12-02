@@ -1,0 +1,495 @@
+{
+  "activityId": "OLP-T2-F1",
+  "version": "1.0",
+  "title": "Catchment in a Cloudburst",
+  "subtitle": "Rain falls on a neighbourhood. Follow every litre from roof, soil and road to the stream.",
+  "course": "Our Living Planet: Ecology and Environmental Science",
+  "pathway": "British School Pathway (Pre-IGCSE elective)",
+  "module": "Term 2: Freshwater - Follow the water",
+  "theme": "biology",
+  "ageBand": "lower-secondary",
+  "estimatedMinutes": 40,
+  "assessmentMode": "formative",
+  "learningFocus": {
+    "skills": [
+      "Scientific enquiry",
+      "Mathematical reasoning",
+      "Data analysis",
+      "Systems thinking",
+      "Critical thinking",
+      "Communication"
+    ],
+    "summary": "Students run a controlled virtual investigation on a model neighbourhood catchment, changing one variable (impervious surface cover: 0%, 50% or 100%) and measuring immediate runoff, infiltration and surface storage from a 100 L model rain event, then repeating the comparison for 50 L and 150 L as a separate sensitivity study. They practise the full scientific method (observation, question, hypothesis, experiment, results, analysis, conclusion), check conservation of water (the three stores always sum to the rainfall), plot runoff against impervious cover, and learn the Term 2 Freshwater ideas of catchments, infiltration and runoff, and the link between land surfaces and streams. The model is a clearly labelled teaching model with illustrative coefficients, so students also learn to separate synthetic model output from real measurements, to see that a deterministic model gives identical results (repeat clicks are not replicates), and to distinguish runoff volume from flood risk."
+  },
+  "orient": {
+    "objective": "Find out how the share of hard (impervious) surface in a catchment changes the amount of rain that runs straight off towards a stream, and explain why using the water balance.",
+    "courseLink": "Our Living Planet, Term 2 (Freshwater), weeks 1-2: Follow the water. Next you will test the same idea at home in the hands-on practical H4, Follow the Rain, and it supplies a catchment option for the June project.",
+    "successCriteria": [
+      "Trace how rain moves from land surfaces to a stream through three stores: runoff, infiltration and surface storage.",
+      "Run a fair comparison, changing impervious cover only, and read the water balance to check that the three stores add up to the rainfall.",
+      "Explain, using two real results, why more hard surface gives more immediate runoff, and say why runoff volume is not the same as flood risk."
+    ],
+    "mission": "A cloudburst is about to hit a small neighbourhood. Your mission: pave over none, half or all of the catchment, send a 100 L storm over it, and follow every litre into three stores: runoff to the stream, infiltration into the soil, and surface storage in puddles.",
+    "steps": [
+      "Explore the neighbourhood and notice details before you explain anything.",
+      "Choose the scientific question this lab answers.",
+      "Write your hypothesis before you open any research.",
+      "Run the three cover settings at 100 L. Each run saves by itself. Then try 50 L and 150 L as a separate extension.",
+      "Read your graph, explain the pattern, and apply it to a new situation.",
+      "Answer the Knowledge Check, then generate your Learning Evidence."
+    ],
+    "realLife": "Roofs, roads and car parks in your own town shed rain quickly into drains and streams, while gardens, parks and soil soak it up. Planners and engineers ask this question whenever a new street is designed.",
+    "scientificObservation": "In a model neighbourhood, some tiles are roofs and roads while others are planted gardens. When it rains, water shines on hard surfaces and runs towards a stream, while on planted tiles the water seems to disappear into the ground.",
+    "scientificQuestion": "How does impervious surface cover affect immediate runoff from a model catchment?"
+  },
+  "question": {
+    "type": "mc",
+    "prompt": "You watched rain fall on a model neighbourhood with roofs, roads and gardens. Which question is this investigation actually designed to answer?",
+    "hint": "Pick the one testable question this lab can answer by changing one thing and measuring another.",
+    "options": [
+      {
+        "id": "a",
+        "label": "How does the share of impervious surface change the immediate runoff from a model catchment?"
+      },
+      {
+        "id": "b",
+        "label": "Which town in the world has the heaviest rainfall during a normal year of weather?"
+      },
+      {
+        "id": "c",
+        "label": "How many different kinds of fish can live in one stream during a hot dry summer?"
+      },
+      {
+        "id": "d",
+        "label": "Why do some rivers freeze in winter while others stay open all through the year?"
+      }
+    ]
+  },
+  "predict": {
+    "type": "mc",
+    "prompt": "If the whole catchment is paved (100% impervious) instead of fully planted (0%), what do you predict will happen to immediate runoff from a 100 L storm?",
+    "hint": "Write your hypothesis before you test: If the paved share increases, then I predict... because... Your first prediction is kept even if you change your mind later, and a wrong prediction still earns credit when it is testable.",
+    "options": [
+      {
+        "id": "a",
+        "label": "Runoff will stay about the same, because rain always runs off whatever the surface is"
+      },
+      {
+        "id": "b",
+        "label": "Runoff will increase a lot, because water cannot soak through hard surfaces so more runs off"
+      },
+      {
+        "id": "c",
+        "label": "Runoff will decrease, because hard surfaces hold the rainwater in place for a long time"
+      },
+      {
+        "id": "d",
+        "label": "Runoff will be zero, because the hard surfaces will simply absorb all the water they receive"
+      }
+    ],
+    "revisable": true
+  },
+  "investigate": {
+    "title": "The Cloudburst Catchment",
+    "lede": "Choose an impervious cover and a rainfall, then start the cloudburst. Only cover changes in the core comparison: 100 L rain, same catchment size, slope, drainage and starting soil moisture. Complete the three core runs (0%, 50%, 100%). Then try 50 L and 150 L as a separate extension. Every number comes from a labelled teaching model, not from real measurements."
+  },
+  "record": {
+    "intro": "Every cloudburst you run is saved here automatically. Keep unexpected, zero and inconclusive results, and never change data to fit your hypothesis. This is a deterministic model: identical settings give identical numbers, so repeat clicks are not independent replicates.",
+    "emptyText": "No runs yet. Go back to the catchment, pick a cover and a rainfall, and start the cloudburst.",
+    "columns": [
+      {
+        "key": "rain",
+        "label": "Rain",
+        "unit": "L"
+      },
+      {
+        "key": "cover",
+        "label": "Hard",
+        "unit": "%"
+      },
+      {
+        "key": "runoff",
+        "label": "Runoff",
+        "unit": "L"
+      },
+      {
+        "key": "infil",
+        "label": "Soak",
+        "unit": "L"
+      },
+      {
+        "key": "store",
+        "label": "Puddle",
+        "unit": "L"
+      }
+    ]
+  },
+  "explain": {
+    "prompt": "Look at your graph and your Investigation Record. Explain what happened to immediate runoff as impervious cover increased from 0% to 100%. Quote at least two of your own results, give a scientific reason for the pattern, and say whether your hypothesis was supported.",
+    "lede": "Point at the evidence: use actual numbers (with units) from your own runs.",
+    "maxMarks": 3,
+    "minChars": 80,
+    "skillFocus": "Use evidence from your own investigation and explain your reasoning clearly."
+  },
+  "apply": {
+    "prompt": "A town wants to replace part of a tarmac car park with planted strips. Using what your model showed, explain how immediate runoff would be expected to change, and say what else you would need to know before making a real drainage recommendation.",
+    "lede": "A model shows a pattern; it does not give a forecast for a real street. Think about what the model leaves out.",
+    "maxMarks": 3,
+    "minChars": 80,
+    "skillFocus": "Apply what you found to a new situation and give clear, well-explained reasons."
+  },
+  "knowledgeCheck": [
+    {
+      "id": "kc1",
+      "type": "mc",
+      "marks": 1,
+      "prompt": "Using the model, how much immediate runoff comes from a 100 L storm when the catchment is 100% impervious?",
+      "options": [
+        {
+          "id": "a",
+          "label": "55 L, because half of the rain runs off"
+        },
+        {
+          "id": "b",
+          "label": "20 L, because most of the rain soaks away"
+        },
+        {
+          "id": "c",
+          "label": "90 L, because almost all the rain runs off"
+        },
+        {
+          "id": "d",
+          "label": "100 L, because no water is ever stored"
+        }
+      ],
+      "answer": "c",
+      "explain": "At 100% impervious cover runoff is 100 x 0.9 = 90 L. The other 10 L is held as temporary surface storage, and nothing infiltrates."
+    },
+    {
+      "id": "kc2",
+      "type": "numeric",
+      "marks": 1,
+      "prompt": "In your 100 L run with 0% impervious cover, how many litres infiltrated into the soil?",
+      "answer": 70,
+      "tolerance": 0.5,
+      "unit": "L",
+      "min": 0,
+      "max": 100,
+      "explain": "With all the catchment planted, infiltration is 100 x 0.7 = 70 L, runoff is 20 L and storage is 10 L, which adds up to the 100 L of rain."
+    },
+    {
+      "id": "kc3",
+      "type": "multi",
+      "marks": 1,
+      "prompt": "Which of these statements does the model support? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "label": "At 100% cover, runoff is 90 L out of a 100 L storm"
+        },
+        {
+          "id": "b",
+          "label": "Surface storage grows a lot as cover increases"
+        },
+        {
+          "id": "c",
+          "label": "Runoff, infiltration and storage always add up to the rainfall"
+        },
+        {
+          "id": "d",
+          "label": "A big runoff number proves that a flood will happen"
+        },
+        {
+          "id": "e",
+          "label": "Running the same settings twice gives different results"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explain": "The stores always sum to the rainfall and runoff is 90 L at 100% cover. Storage is a constant 0.1 of the rain, runoff volume alone does not show flood risk, and a deterministic model repeats exactly."
+    },
+    {
+      "id": "kc4",
+      "type": "mc",
+      "marks": 1,
+      "prompt": "Why can this model not tell a town engineer exactly where a real street will flood?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Pipe capacity, storm duration, saturated soil and where the drains discharge are all left out of the model"
+        },
+        {
+          "id": "b",
+          "label": "Models can never describe any water movement, so every result is a random guess with no value"
+        },
+        {
+          "id": "c",
+          "label": "Three cover settings are too few for any model, so only a model with hundreds of settings is valid"
+        },
+        {
+          "id": "d",
+          "label": "Water always moves exactly the same way on every street, so a model of one street is unnecessary"
+        }
+      ],
+      "answer": "a",
+      "explain": "The coefficients are illustrative and the model leaves out drainage pipes, storm length, wet soil, groundwater and tides, so it shows a pattern, not a flood forecast."
+    }
+  ],
+  "rubric": {
+    "note": "You are graded out of the total marks, shown as a percentage.",
+    "criteria": [
+      {
+        "key": "knowledge_accuracy",
+        "label": "Knowledge & understanding",
+        "descriptor": "Knowledge Check correct.",
+        "max": 4,
+        "auto": true
+      },
+      {
+        "key": "use_of_evidence",
+        "label": "Use of evidence (Explain)",
+        "max": 3,
+        "studentHint": "Use evidence clearly from your own investigation to support your answer."
+      },
+      {
+        "key": "reasoning",
+        "label": "Scientific reasoning (Apply)",
+        "max": 3,
+        "studentHint": "Explain the scientific reasoning behind your answer, applying it correctly to the situation asked about."
+      },
+      {
+        "key": "communication",
+        "label": "Communication",
+        "max": 2,
+        "studentHint": "Write clearly, in full sentences, using correct scientific vocabulary."
+      }
+    ]
+  },
+  "es": {
+    "title": "Cuenca bajo un chaparrón",
+    "subtitle": "La lluvia cae sobre un barrio. Sigue cada litro desde el tejado, el suelo y la calle hasta el arroyo.",
+    "course": "Nuestro planeta vivo: Ecología y Ciencias Ambientales",
+    "pathway": "Itinerario escolar británico (optativa Pre-IGCSE)",
+    "module": "Trimestre 2: Agua dulce - Sigue el agua",
+    "learningFocus": {
+      "skills": [
+        "Indagación científica",
+        "Razonamiento matemático",
+        "Análisis de datos",
+        "Pensamiento sistémico",
+        "Pensamiento crítico",
+        "Comunicación"
+      ],
+      "summary": "Los estudiantes realizan una investigación virtual controlada en una cuenca de barrio a escala, cambiando una variable (la cobertura de superficie impermeable: 0 %, 50 % o 100 %) y midiendo la escorrentía inmediata, la infiltración y el almacenamiento superficial de un episodio de lluvia de 100 L, y luego repiten la comparación con 50 L y 150 L como estudio de sensibilidad aparte. Practican el método científico completo (observación, pregunta, hipótesis, experimento, resultados, análisis, conclusión), comprueban la conservación del agua (los tres almacenes siempre suman la lluvia), representan la escorrentía frente a la cobertura impermeable y aprenden las ideas del Trimestre 2 sobre cuencas, infiltración y escorrentía, y la relación entre las superficies del terreno y los arroyos. El modelo es un modelo didáctico claramente etiquetado con coeficientes ilustrativos, así que también aprenden a separar los resultados sintéticos de las mediciones reales, a ver que un modelo determinista da resultados idénticos (repetir clics no son réplicas) y a distinguir el volumen de escorrentía del riesgo de inundación."
+    },
+    "orient": {
+      "objective": "Descubrir cómo la proporción de superficie dura (impermeable) de una cuenca cambia la cantidad de lluvia que corre directamente hacia un arroyo y explicar por qué usando el balance hídrico.",
+      "courseLink": "Nuestro planeta vivo, Trimestre 2 (Agua dulce), semanas 1-2: Sigue el agua. Después probarás la misma idea en casa en la práctica H4, Sigue la lluvia, y aporta una opción de cuenca para el proyecto de junio.",
+      "successCriteria": [
+        "Seguir cómo se mueve la lluvia desde las superficies del terreno hasta un arroyo a través de tres almacenes: escorrentía, infiltración y almacenamiento superficial.",
+        "Realizar una comparación justa, cambiando solo la cobertura impermeable, y leer el balance hídrico para comprobar que los tres almacenes suman la lluvia.",
+        "Explicar, con dos resultados reales, por qué más superficie dura da más escorrentía inmediata, y decir por qué el volumen de escorrentía no es lo mismo que el riesgo de inundación."
+      ],
+      "mission": "Un chaparrón va a caer sobre un barrio pequeño. Tu misión: pavimenta nada, la mitad o toda la cuenca, haz caer una tormenta de 100 L y sigue cada litro hacia tres almacenes: escorrentía hacia el arroyo, infiltración en el suelo y almacenamiento superficial en charcos.",
+      "steps": [
+        "Explora el barrio y fíjate en los detalles antes de explicar nada.",
+        "Elige la pregunta científica que responde este laboratorio.",
+        "Escribe tu hipótesis antes de abrir cualquier investigación.",
+        "Ejecuta las tres coberturas con 100 L. Cada ejecución se guarda sola. Después prueba 50 L y 150 L como extensión aparte.",
+        "Lee tu gráfico, explica el patrón y aplícalo a una situación nueva.",
+        "Responde la Comprobación de conocimientos y genera tu Evidencia de aprendizaje."
+      ],
+      "realLife": "Los tejados, calles y aparcamientos de tu ciudad envían la lluvia rápido a los desagües y arroyos, mientras que jardines, parques y suelo la absorben. Urbanistas e ingenieros se hacen esta pregunta cada vez que diseñan una calle nueva.",
+      "scientificObservation": "En un barrio a escala, algunas losetas son tejados y calles y otras son jardines plantados. Cuando llueve, el agua brilla en las superficies duras y corre hacia un arroyo, mientras que en las losetas plantadas parece desaparecer en la tierra.",
+      "scientificQuestion": "¿Cómo afecta la cobertura de superficie impermeable a la escorrentía inmediata de una cuenca a escala?"
+    },
+    "question": {
+      "prompt": "Viste caer la lluvia sobre un barrio a escala con tejados, calles y jardines. ¿A qué pregunta responde realmente esta investigación?",
+      "hint": "Elige la pregunta comprobable que este laboratorio puede responder cambiando una cosa y midiendo otra.",
+      "options": [
+        {
+          "id": "a",
+          "label": "¿Cómo cambia la proporción de superficie impermeable la escorrentía inmediata de una cuenca a escala?"
+        },
+        {
+          "id": "b",
+          "label": "¿Qué ciudad del mundo tiene las lluvias más fuertes durante un año normal de tiempo?"
+        },
+        {
+          "id": "c",
+          "label": "¿Cuántas clases de peces pueden vivir en un arroyo durante un verano caluroso y seco?"
+        },
+        {
+          "id": "d",
+          "label": "¿Por qué algunos ríos se hielan en invierno mientras otros siguen abiertos todo el año?"
+        }
+      ]
+    },
+    "predict": {
+      "prompt": "Si toda la cuenca se pavimenta (100 % impermeable) en lugar de estar totalmente plantada (0 %), ¿qué predices que pasará con la escorrentía inmediata de una tormenta de 100 L?",
+      "hint": "Escribe tu hipótesis antes de probar: Si aumenta la parte pavimentada, entonces predigo... porque... Tu primera predicción se conserva aunque cambies de opinión, y una predicción equivocada también cuenta si se puede comprobar.",
+      "options": [
+        {
+          "id": "a",
+          "label": "La escorrentía se mantendrá casi igual, porque la lluvia siempre corre sea cual sea la superficie"
+        },
+        {
+          "id": "b",
+          "label": "La escorrentía aumentará mucho, porque el agua no atraviesa las superficies duras y corre más"
+        },
+        {
+          "id": "c",
+          "label": "La escorrentía disminuirá, porque las superficies duras retienen el agua de lluvia mucho tiempo"
+        },
+        {
+          "id": "d",
+          "label": "La escorrentía será cero, porque las superficies duras absorberán toda el agua que reciban"
+        }
+      ]
+    },
+    "investigate": {
+      "title": "La cuenca del chaparrón",
+      "lede": "Elige una cobertura impermeable y una lluvia, y empieza el chaparrón. En la comparación principal solo cambia la cobertura: lluvia de 100 L, mismo tamaño de cuenca, pendiente, drenaje y humedad inicial del suelo. Completa las tres ejecuciones principales (0 %, 50 %, 100 %). Después prueba 50 L y 150 L como extensión aparte. Cada número viene de un modelo didáctico etiquetado, no de mediciones reales."
+    },
+    "record": {
+      "intro": "Cada chaparrón que ejecutas se guarda aquí automáticamente. Conserva los resultados inesperados, nulos o no concluyentes, y nunca cambies datos para que encajen con tu hipótesis. Es un modelo determinista: los mismos ajustes dan los mismos números, así que repetir clics no son réplicas independientes.",
+      "emptyText": "Todavía no hay ejecuciones. Vuelve a la cuenca, elige una cobertura y una lluvia, y empieza el chaparrón.",
+      "columns": [
+        {
+          "key": "rain",
+          "label": "Lluvia",
+          "unit": "L"
+        },
+        {
+          "key": "cover",
+          "label": "Dura",
+          "unit": "%"
+        },
+        {
+          "key": "runoff",
+          "label": "Escorr.",
+          "unit": "L"
+        },
+        {
+          "key": "infil",
+          "label": "Infiltr.",
+          "unit": "L"
+        },
+        {
+          "key": "store",
+          "label": "Charco",
+          "unit": "L"
+        }
+      ]
+    },
+    "explain": {
+      "prompt": "Mira tu gráfico y tu Registro de la investigación. Explica qué pasó con la escorrentía inmediata cuando la cobertura impermeable aumentó del 0 % al 100 %. Cita al menos dos de tus propios resultados, da una razón científica del patrón y di si tu hipótesis se confirmó.",
+      "lede": "Señala la evidencia: usa números reales (con unidades) de tus propias ejecuciones.",
+      "skillFocus": "Usa evidencia de tu propia investigación y explica tu razonamiento con claridad."
+    },
+    "apply": {
+      "prompt": "Un pueblo quiere sustituir parte del asfalto de un aparcamiento por franjas plantadas. Usando lo que mostró tu modelo, explica cómo se esperaría que cambiara la escorrentía inmediata y di qué más necesitarías saber antes de hacer una recomendación real de drenaje.",
+      "lede": "Un modelo muestra un patrón; no da un pronóstico para una calle real. Piensa en lo que el modelo deja fuera.",
+      "skillFocus": "Aplica lo que encontraste a una situación nueva y da razones claras y bien explicadas."
+    },
+    "knowledgeCheck": [
+      {
+        "id": "kc1",
+        "prompt": "Según el modelo, ¿cuánta escorrentía inmediata produce una tormenta de 100 L cuando la cuenca es 100 % impermeable?",
+        "options": [
+          {
+            "id": "a",
+            "label": "55 L, porque la mitad de la lluvia corre"
+          },
+          {
+            "id": "b",
+            "label": "20 L, porque la mayor parte de la lluvia se filtra"
+          },
+          {
+            "id": "c",
+            "label": "90 L, porque casi toda la lluvia corre"
+          },
+          {
+            "id": "d",
+            "label": "100 L, porque nunca se almacena agua"
+          }
+        ],
+        "explain": "Con 100 % de cobertura impermeable la escorrentía es 100 x 0,9 = 90 L. Los otros 10 L quedan como almacenamiento superficial temporal y no se infiltra nada."
+      },
+      {
+        "id": "kc2",
+        "prompt": "En tu ejecución de 100 L con 0 % de cobertura impermeable, ¿cuántos litros se infiltraron en el suelo?",
+        "explain": "Con toda la cuenca plantada, la infiltración es 100 x 0,7 = 70 L, la escorrentía es 20 L y el almacenamiento 10 L, que suman los 100 L de lluvia."
+      },
+      {
+        "id": "kc3",
+        "prompt": "¿Cuáles de estas afirmaciones apoya el modelo? Marca todas las que correspondan.",
+        "options": [
+          {
+            "id": "a",
+            "label": "Con 100 % de cobertura, la escorrentía es de 90 L en una tormenta de 100 L"
+          },
+          {
+            "id": "b",
+            "label": "El almacenamiento superficial crece mucho al aumentar la cobertura"
+          },
+          {
+            "id": "c",
+            "label": "La escorrentía, la infiltración y el almacenamiento siempre suman la lluvia"
+          },
+          {
+            "id": "d",
+            "label": "Un valor grande de escorrentía prueba que habrá una inundación"
+          },
+          {
+            "id": "e",
+            "label": "Ejecutar dos veces los mismos ajustes da resultados distintos"
+          }
+        ],
+        "explain": "Los almacenes siempre suman la lluvia y la escorrentía es de 90 L con 100 % de cobertura. El almacenamiento es una fracción constante de 0,1 de la lluvia, el volumen de escorrentía por sí solo no indica riesgo de inundación y un modelo determinista se repite exactamente."
+      },
+      {
+        "id": "kc4",
+        "prompt": "¿Por qué este modelo no puede decirle a un ingeniero municipal exactamente dónde se inundará una calle real?",
+        "options": [
+          {
+            "id": "a",
+            "label": "La capacidad de las tuberías, la duración de la tormenta, el suelo saturado y adónde descargan los desagües quedan fuera del modelo"
+          },
+          {
+            "id": "b",
+            "label": "Los modelos nunca pueden describir ningún movimiento del agua, así que todo resultado es una conjetura sin valor"
+          },
+          {
+            "id": "c",
+            "label": "Tres coberturas son muy pocas para cualquier modelo, así que solo vale uno con cientos de ajustes"
+          },
+          {
+            "id": "d",
+            "label": "El agua siempre se mueve exactamente igual en todas las calles, así que un modelo de una calle es innecesario"
+          }
+        ],
+        "explain": "Los coeficientes son ilustrativos y el modelo deja fuera tuberías de drenaje, duración de la tormenta, suelo mojado, aguas subterráneas y mareas, así que muestra un patrón, no un pronóstico de inundación."
+      }
+    ],
+    "rubric": {
+      "note": "Tu nota son los puntos que obtienes del total, como porcentaje.",
+      "criteria": [
+        {
+          "descriptor": "Comprobación de conocimientos correcta."
+        },
+        {
+          "studentHint": "Usa con claridad evidencia de tu propia investigación para respaldar tu respuesta."
+        },
+        {
+          "studentHint": "Explica el razonamiento científico detrás de tu respuesta, aplicándolo correctamente a la situación planteada."
+        },
+        {
+          "studentHint": "Escribe con claridad, en oraciones completas, usando vocabulario científico correcto."
+        }
+      ]
+    }
+  }
+}

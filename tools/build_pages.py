@@ -95,6 +95,14 @@ LAB_ART = {
     "bee": '<rect width="200" height="120" fill="#fdf0c8"/><circle cx="100" cy="74" r="26" fill="#f0c53a"/><circle cx="100" cy="74" r="10" fill="#a0521d"/><g fill="#e8645a"><circle cx="100" cy="40" r="14"/><circle cx="62" cy="74" r="14"/><circle cx="138" cy="74" r="14"/><circle cx="100" cy="108" r="14"/></g><ellipse cx="152" cy="34" rx="14" ry="9" fill="#2B3036"/><ellipse cx="152" cy="34" rx="14" ry="9" fill="#f0c53a" opacity=".8" transform="translate(0 0)"/><ellipse cx="146" cy="24" rx="10" ry="6" fill="#fff" opacity=".8"/>',
     "watch": '<rect width="200" height="120" fill="#dcecd3"/><rect y="84" width="200" height="36" fill="#6aa85a"/><circle cx="60" cy="56" r="8" fill="#e8645a"/><circle cx="130" cy="62" r="9" fill="#f0c53a"/><circle cx="160" cy="54" r="7" fill="#c77dd9"/><g transform="translate(86 20)"><circle cx="14" cy="20" r="14" fill="#fff" stroke="#23805F" stroke-width="4"/><circle cx="50" cy="20" r="14" fill="#fff" stroke="#23805F" stroke-width="4"/><rect x="14" y="14" width="36" height="10" fill="#23805F"/></g>',
 }
+LAB_ART.update({
+ "catch": '<rect width="200" height="120" fill="#cfe3ef"/><rect x="20" y="40" width="160" height="70" fill="#7fb06a"/><rect x="30" y="50" width="40" height="30" fill="#e9d8b8"/><path d="M26 52l24-18 24 18z" fill="#b5483a"/><rect x="80" y="62" width="50" height="18" fill="#4a4f57"/><path d="M60 8v30M100 4v34M140 10v28" stroke="#2f6f8f" stroke-width="4" stroke-dasharray="3 7"/><path d="M20 104q80-14 160 0v10H20z" fill="#3a9bc8"/>',
+ "pond": '<rect width="200" height="120" fill="#16284a"/><circle cx="160" cy="26" r="14" fill="#f4efe1"/><ellipse cx="100" cy="86" rx="82" ry="24" fill="#2a7f9a"/><path d="M60 82q10-8 20 0t20 0t20 0" stroke="#bfe6ff" stroke-width="3" fill="none"/><path d="M30 104q70-10 140 0" fill="#1c3a2c"/><circle cx="46" cy="30" r="2" fill="#fff"/><circle cx="90" cy="18" r="2" fill="#fff"/><circle cx="126" cy="40" r="2" fill="#fff"/>',
+ "stream": '<rect width="200" height="120" fill="#dcecd3"/><path d="M0 70q50-30 100 0t100-10v60H0z" fill="#3a9bc8"/><ellipse cx="60" cy="86" rx="12" ry="5" fill="#7a6a45"/><ellipse cx="124" cy="94" rx="14" ry="5" fill="#7a6a45"/><circle cx="150" cy="30" r="14" fill="#fff" stroke="#23805F" stroke-width="4"/><rect x="160" y="40" width="22" height="6" rx="3" fill="#23805F" transform="rotate(40 160 40)"/>',
+ "rainwalk": '<rect width="200" height="120" fill="#e8f0f4"/><path d="M40 20v22M80 12v28M120 22v20M160 14v26" stroke="#2f6f8f" stroke-width="4" stroke-dasharray="3 7"/><rect x="24" y="60" width="152" height="40" rx="6" fill="#9fb1bd"/><path d="M40 82q40-18 80 0t40 0" stroke="#2a8fb5" stroke-width="5" fill="none"/>',
+ "pondday": '<rect width="200" height="120" fill="#cfe9f5"/><circle cx="160" cy="26" r="16" fill="#ffe08a"/><ellipse cx="100" cy="86" rx="80" ry="22" fill="#3aa0c8"/><g fill="#3f8f4e"><ellipse cx="70" cy="84" rx="12" ry="5"/><ellipse cx="116" cy="90" rx="14" ry="5"/></g><rect y="100" width="200" height="20" fill="#6aa85a"/>',
+ "habitat": '<rect width="200" height="120" fill="#dfeedd"/><path d="M0 76q50-24 100 0t100-8v52H0z" fill="#3a9bc8"/><rect x="20" y="30" width="60" height="30" rx="4" fill="#fff" stroke="#23805F" stroke-width="3"/><path d="M30 40h40M30 50h28" stroke="#23805F" stroke-width="4"/><circle cx="150" cy="40" r="14" fill="#f0c53a"/>',
+})
 def lab_art(k):
     return f'<svg class="olp-tile__ic" viewBox="0 0 200 120" aria-hidden="true">{LAB_ART[k]}</svg>'
 
@@ -187,6 +195,21 @@ LABS_T1 = [
   "t":{"en":"The Quiet Visitor Watch","es":"La vigilancia del visitante silencioso"},"q":{"en":"Which visitors use a flowering patch during equal observation periods?","es":"¿Qué visitantes usan un parche de flores durante periodos de observación iguales?"}},
 ]
 
+LABS_T2 = [
+ {"n": 1, "slug": "f1-catchment-in-a-cloudburst", "kind": "lab", "code": "F1", "art": "catch", "live": True, "pdf": "f1-catchment-in-a-cloudburst.pdf",
+  "t": {"en": "Catchment in a Cloudburst", "es": "Cuenca bajo un chaparrón"}, "q": {"en": "How does impervious surface cover affect immediate runoff from a model catchment?", "es": "¿Cómo afecta la cobertura de superficie impermeable a la escorrentía inmediata de una cuenca a escala?"}},
+ {"n": 2, "slug": "h4-follow-the-rain", "kind": "hands", "code": "H4", "art": "rainwalk", "pdf": "h4-follow-the-rain.pdf",
+  "t": {"en": "Follow the Rain", "es": "Sigue la lluvia"}, "q": {"en": "Where does rain go on safe local surfaces or an indoor tray?", "es": "¿Adónde va la lluvia en superficies locales seguras o en una bandeja de interior?"}},
+ {"n": 3, "slug": "f2-the-pond-after-dark", "kind": "lab", "code": "F2", "art": "pond", "pdf": "f2-the-pond-after-dark.pdf",
+  "t": {"en": "The Pond After Dark", "es": "El estanque después del anochecer"}, "q": {"en": "How does nutrient enrichment affect the daily dissolved-oxygen pattern in a model pond?", "es": "¿Cómo afecta el enriquecimiento de nutrientes al patrón diario de oxígeno disuelto en un estanque a escala?"}},
+ {"n": 4, "slug": "h5-a-pond-in-daylight", "kind": "hands", "code": "H5", "art": "pondday", "pdf": "h5-a-pond-in-daylight.pdf",
+  "t": {"en": "A Pond in Daylight", "es": "Un estanque a plena luz"}, "q": {"en": "What can daylight observations of a pond show, and what can they miss?", "es": "¿Qué pueden mostrar las observaciones de un estanque a la luz del día y qué pueden pasar por alto?"}},
+ {"n": 5, "slug": "f3-stream-scene-investigators", "kind": "lab", "code": "F3", "art": "stream", "pdf": "f3-stream-scene-investigators.pdf",
+  "t": {"en": "Stream Scene Investigators", "es": "Investigadores de la escena del arroyo"}, "q": {"en": "How does a standardised macroinvertebrate sample differ among three fictional stream sites?", "es": "¿En qué se diferencia una muestra estandarizada de macroinvertebrados entre tres arroyos ficticios?"}},
+ {"n": 6, "slug": "h6-stream-habitat-reporter", "kind": "hands", "code": "H6", "art": "habitat", "pdf": "h6-stream-habitat-reporter.pdf",
+  "t": {"en": "Stream Habitat Reporter", "es": "Reportero del hábitat del arroyo"}, "q": {"en": "What does a stream habitat look like when described with careful, fair observations?", "es": "¿Cómo se ve un hábitat de arroyo descrito con observaciones cuidadosas y justas?"}},
+]
+
 PROJECTS = [
  # realm, title, question, investigation, product, quality, accessible, related
  ("land",{"en":"Microhabitat Mosaic","es":"Mosaico de microhábitats"},{"en":"How do two microhabitats differ in plant-form cover?","es":"¿En qué se diferencian dos microhábitats en la cobertura de formas de plantas?"},
@@ -273,12 +296,20 @@ def copy_pdfs():
         "h1-two-tiny-worlds.pdf": "H1 - Hands-on Practical - Two Tiny Worlds - Branded.pdf",
         "h2-rain-on-a-miniature-landscape.pdf": "H2 - Hands-on Practical - Rain on a Miniature Landscape - Branded.pdf",
         "h3-the-quiet-visitor-watch.pdf": "H3 - Hands-on Practical - The Quiet Visitor Watch - Branded.pdf",
+        "f1-catchment-in-a-cloudburst.pdf": "F1 - Discovery Lab - Catchment in a Cloudburst - Branded.pdf",
+        "f2-the-pond-after-dark.pdf": "F2 - Discovery Lab - The Pond After Dark - Branded.pdf",
+        "f3-stream-scene-investigators.pdf": "F3 - Discovery Lab - Stream Scene Investigators - Branded.pdf",
+        "h4-follow-the-rain.pdf": "H4 - Hands-on Practical - Follow the Rain - Branded.pdf",
+        "h5-a-pond-in-daylight.pdf": "H5 - Hands-on Practical - A Pond in Daylight - Branded.pdf",
+        "h6-stream-habitat-reporter.pdf": "H6 - Hands-on Practical - Stream Habitat Reporter - Branded.pdf",
     }
     for dst, src in m.items():
         s = os.path.join(DL, src)
         if os.path.exists(s): shutil.copyfile(s, os.path.join(out, dst))
 
 # ---------------------------------------------------------------- pages
+TN = {1: ("Term 1 · Land", "Trimestre 1 · Tierra", "Why does life differ from place to place? Six weekly homework tasks, alternating a digital Discovery Lab and a matching hands-on practical.", "¿Por qué la vida es distinta de un lugar a otro? Seis tareas semanales que alternan un Laboratorio de descubrimiento digital y una práctica manual a juego."),
+      2: ("Term 2 · Freshwater", "Trimestre 2 · Agua dulce", "What keeps freshwater ecosystems functioning? Six weekly homework tasks, alternating a digital Discovery Lab and a matching hands-on practical.", "¿Qué mantiene en funcionamiento los ecosistemas de agua dulce? Seis tareas semanales que alternan un Laboratorio de descubrimiento digital y una práctica manual a juego.")}
 def hub():
     tiles = [
         ("concept/", "concept", T("Course Concept", "Concepto del curso"), T("The big idea at a glance: an interactive map of the whole course.", "La gran idea de un vistazo: un mapa interactivo de todo el curso.")),
@@ -625,12 +656,12 @@ draw();
 def laboratory():
     cards = ""
     for t in TERMS:
-        live = t["id"] == 1
+        live = t["id"] in (1, 2)
         labs = "".join(f'<li><b>{r["L"]}</b> + {r["H"]}</li>' for r in t["rows"])
         tag = f'<span class="olp-tag olp-tag--live">{T("Preview ready", "Vista previa lista")}</span>' if live else f'<span class="olp-tag olp-tag--soon">{T("Coming soon", "Próximamente")}</span>'
         inner = f'<div class="olp-tile__ic" style="height:90px;background:linear-gradient(135deg,{t["color"]},#0f3d2e);display:grid;place-items:center;color:#fff;font:800 2.4rem var(--font-display)">T{t["id"]}</div>{tag}<h3>{T("Term", "Trimestre")} {t["id"]}: {T(t["name"]["en"], t["name"]["es"])}</h3><p>{T(t["short"]["en"], t["short"]["es"])}</p><ul style="margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem">{labs}</ul>'
         if live:
-            cards += f'<a class="olp-card olp-tile" href="term-1/">{inner}<span class="olp-tile__go">{T("Open Term 1", "Abrir Trimestre 1")} &rarr;</span></a>'
+            cards += f'<a class="olp-card olp-tile" href="term-{t["id"]}/">{inner}<span class="olp-tile__go">{T("Open Term", "Abrir Trimestre")} {t["id"]} &rarr;</span></a>'
         else:
             cards += f'<div class="olp-card" style="opacity:.92;border-style:dashed">{inner}</div>'
     body = f"""
@@ -643,9 +674,9 @@ def laboratory():
 """
     write("laboratory/index.html", shell(3, "Laboratory", "Laboratorio", body, [("../", "&larr; Our Living Planet", "&larr; Nuestro planeta vivo")]))
 
-def term1():
+def term_page(tn, LABS):
     tiles = ""
-    for l in LABS_T1:
+    for l in LABS:
         live = l.get("live")
         kind = f'<span class="olp-tag olp-tag--lab">{T("Discovery Lab (digital)", "Laboratorio de descubrimiento (digital)")}</span>' if l["kind"] == "lab" else f'<span class="olp-tag olp-tag--hands">{T("Hands-on Practical", "Práctica manual")}</span>'
         state = f'<span class="olp-tag olp-tag--live">{T("Full preview", "Vista previa completa")}</span>' if live else f'<span class="olp-tag olp-tag--soon">{T("Coming soon", "Próximamente")}</span>'
@@ -654,17 +685,17 @@ def term1():
         tiles += f'<a class="olp-card olp-tile" href="{href}">{inner}<span class="olp-tile__go">{T("Open", "Abrir")} &rarr;</span></a>'
     body = f"""
 <section class="olp-hero">
-  <span class="olp-badge">{T("Term 1 · Land", "Trimestre 1 · Tierra")}</span>
-  <h1>{T("Term 1", "Trimestre 1")} <em>{T("practicals", "prácticas")}</em></h1>
-  <p>{T("Why does life differ from place to place? Six weekly homework tasks, alternating a digital Discovery Lab and a matching hands-on practical.", "¿Por qué la vida es distinta de un lugar a otro? Seis tareas semanales que alternan un Laboratorio de descubrimiento digital y una práctica manual a juego.")}</p>
+  <span class="olp-badge">{T(TN[tn][0], TN[tn][1])}</span>
+  <h1>{T("Term", "Trimestre")} {tn} <em>{T("practicals", "prácticas")}</em></h1>
+  <p>{T(TN[tn][2], TN[tn][3])}</p>
 </section>
 <section><div class="olp-grid">{tiles}</div></section>
-<p class="olp-foot">{T("Only Snowline Secrets is built as a full preview. The others open their briefs while they are in development.", "Solo Secretos de la línea de nieve está construido como vista previa completa. Los demás abren sus enunciados mientras están en desarrollo.")}</p>
+<p class="olp-foot">{T("Only the first Discovery Lab is built as a full preview. The others open their briefs while they are in development.", "Solo el primer Laboratorio de descubrimiento está construido como vista previa completa. Los demás abren sus enunciados mientras están en desarrollo.")}</p>
 """
-    write("laboratory/term-1/index.html", shell(4, "Term 1 practicals", "Prácticas del Trimestre 1", body, [("../", "&larr; Laboratory", "&larr; Laboratorio")]))
+    write(f"laboratory/term-{tn}/index.html", shell(4, f"Term {tn} practicals", f"Prácticas del Trimestre {tn}", body, [("../", "&larr; Laboratory", "&larr; Laboratorio")]))
 
-def placeholders():
-    for l in LABS_T1:
+def placeholders(tn, LABS):
+    for l in LABS:
         if l.get("live"): continue
         kind = T("Discovery Lab (digital)", "Laboratorio de descubrimiento (digital)") if l["kind"] == "lab" else T("Hands-on Practical", "Práctica manual")
         body = f"""
@@ -672,16 +703,16 @@ def placeholders():
   <span class="olp-badge">{T("Coming soon", "Próximamente")}</span>
   <h1>{l["code"]} &middot; <em>{T(l["t"]["en"], l["t"]["es"])}</em></h1>
   <p>{T(l["q"]["en"], l["q"]["es"])}</p>
-  <div class="olp-pills"><span class="olp-pill">{T("Term 1 · Land", "Trimestre 1 · Tierra")}</span><span class="olp-pill">{kind}</span><span class="olp-pill">{T("Slot", "Tarea")} {l["n"]} / 6</span></div>
+  <div class="olp-pills"><span class="olp-pill">{T(TN[tn][0], TN[tn][1])}</span><span class="olp-pill">{kind}</span><span class="olp-pill">{T("Slot", "Tarea")} {l["n"]} / 6</span></div>
 </section>
 <section>
   <p class="olp-note">{T("This activity is in development. Below is the brief as written for the course (the PDF is in English). The interactive version will follow the same format as Snowline Secrets.", "Esta actividad está en desarrollo. Abajo está el enunciado tal como se redactó para el curso (el PDF está en inglés). La versión interactiva seguirá el mismo formato que Secretos de la línea de nieve.")}</p>
-  <div class="olp-btnrow" style="margin:1rem 0"><a class="btn btn--signal" href="../../../../../assets/pdf/{l["pdf"]}" download>{T("Download the PDF", "Descargar el PDF")}</a><a class="btn" href="../">{T("Back to Term 1", "Volver al Trimestre 1")}</a></div>
+  <div class="olp-btnrow" style="margin:1rem 0"><a class="btn btn--signal" href="../../../../../assets/pdf/{l["pdf"]}" download>{T("Download the PDF", "Descargar el PDF")}</a><a class="btn" href="../">{T("Back to Term", "Volver al Trimestre")} {tn}</a></div>
   <iframe class="olp-pdf" title="{l["code"]} PDF" src="../../../../../assets/pdf/{l["pdf"]}#toolbar=0&navpanes=0"></iframe>
 </section>
 """
-        write(f"laboratory/term-1/{l['slug']}/index.html", shell(5, f"{l['code']} {l['t']['en']}", f"{l['code']} {l['t']['es']}", body, [("../", "&larr; Term 1 practicals", "&larr; Prácticas del Trimestre 1")]))
+        write(f"laboratory/term-{tn}/{l['slug']}/index.html", shell(5, f"{l['code']} {l['t']['en']}", f"{l['code']} {l['t']['es']}", body, [("../", f"&larr; Term {tn} practicals", f"&larr; Prácticas del Trimestre {tn}")]))
 
 if __name__ == "__main__":
-    copy_pdfs(); hub(); concept(); syllabus(); project(); laboratory(); term1(); placeholders()
+    copy_pdfs(); hub(); concept(); syllabus(); project(); laboratory(); term_page(1, LABS_T1); term_page(2, LABS_T2); placeholders(1, LABS_T1); placeholders(2, LABS_T2)
     print("pages built")
