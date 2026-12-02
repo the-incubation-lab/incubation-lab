@@ -97,6 +97,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--ink-3);text-align:center;fo
       el.className="tile"+(soon?" is-soon":"");
       if(!soon)el.href=c.url;
       var kw=(lang==="es"&&c.keywords_es)||c.keywords||[];
+      if(c.image){var im=document.createElement("img");im.src=c.image;im.alt="";im.style.cssText="display:block;width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem .8rem;height:auto;border-radius:16px 16px 0 0";el.appendChild(im)}
       var h=document.createElement("h3");h.textContent=(lang==="es"&&c.name_es)||c.name;
       var p=document.createElement("p");p.textContent=(lang==="es"&&c.blurb_es)||c.blurb;
       var chips=document.createElement("div");chips.className="chips";
