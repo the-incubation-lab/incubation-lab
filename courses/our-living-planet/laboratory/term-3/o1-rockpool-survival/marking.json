@@ -1,0 +1,124 @@
+{
+  "_README": "MARKER-ONLY. Fetched only when a teacher/marker PDF is generated. Never render on the student page.",
+  "activityId": "OLP-T3-O1",
+  "version": "1.0",
+  "explain": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Describes the pattern (water loss rises with exposure time for every type, and Type C > Type B > Type A at the same time; at 4 h the means are 8%, 20% and 32% for A, B and C; all 0 h values are 0%) and quotes at least two of the student's own logged results with units.",
+        "accept": "Any two genuine values from the student's own Investigation Record showing the trend or the ordering, e.g. A2 at 4 h = 8% (rate 2 x 1.0 x 4) and C2 at 4 h = 32%.",
+        "insufficient": "'Longer time means more water loss' with no figures quoted."
+      },
+      {
+        "marks": 1,
+        "criterion": "Gives a scientific reason: each type loses water at its own steady rate per hour, so loss grows in proportion to exposure time, and a type with a higher rate loses more in the same time; protective structures and behaviour influence how well water is retained.",
+        "accept": "Different rates of water loss per hour, covering or shell slows drying, soft body loses water faster, loss increases steadily with time. Equivalent wording is fine.",
+        "insufficient": "'Because C is weaker' or 'because it is the tide' with no link to rate or water retention."
+      },
+      {
+        "marks": 1,
+        "criterion": "States whether the evidence supports or contradicts the hypothesis made at the Hypothesis stage, using the evidence to justify the judgement.",
+        "accept": "Either 'supported' or 'not supported' if consistent with the student's own prediction and data. An incorrect hypothesis still earns this mark when the judgement is honest.",
+        "insufficient": "Restating the hypothesis without judging it against results.",
+        "dependsOn": 0
+      }
+    ]
+  },
+  "apply": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "States that an animal closing its covering is a behaviour (response) of an individual animal within its own lifetime, even within one low tide.",
+        "accept": "Any clear statement that one animal changes what it does, quickly, during its life or one tide.",
+        "insufficient": "'The animal evolves' or 'it adapts' with no distinction between an individual and a population."
+      },
+      {
+        "marks": 1,
+        "criterion": "Explains that a population evolving a trait takes many generations: individuals with the helpful inherited trait survive and reproduce more, so the trait becomes more common over generations. It does not happen to a population during one low tide.",
+        "accept": "Inheritance, natural selection, survive and reproduce, over many generations. Do not require the word 'selection' if the meaning is clear.",
+        "dependsOn": 0
+      },
+      {
+        "marks": 1,
+        "criterion": "Names a sensible omitted factor that could change the ordering in nature: for example waves, shade, humidity, shelter or crevices, temperature, wind, species differences, animal size or clustering.",
+        "accept": "Any one valid factor the model leaves out.",
+        "insufficient": "'More tests' with no stated variable; or claiming the model proves which species will die."
+      }
+    ]
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "key": "knowledge_accuracy",
+        "source": "Auto-marked from the Knowledge Check (auto_marked_score). The teacher does not mark this row."
+      },
+      {
+        "key": "use_of_evidence",
+        "source": "= the Explain question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Explain points achieved: no pattern described with the student's own results, no rate-based reason, no judgement against the hypothesis."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Explain points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Explain points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Explain points achieved: pattern with two quoted results, a rate and water-retention reason, and a justified judgement on the hypothesis."
+          }
+        ]
+      },
+      {
+        "key": "reasoning",
+        "source": "= the Apply question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Apply points achieved."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Apply points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Apply points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Apply points achieved: individual behaviour identified, population evolution explained over generations, and a valid omitted factor named."
+          }
+        ]
+      },
+      {
+        "key": "communication",
+        "source": "Assessed holistically across the Explain and Apply answers together, independent of and never overlapping the content marks above.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "Too unclear or incomplete for the reasoning to be followed reliably."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Main meaning understandable, but organisation, precision or vocabulary cause problems."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Clear and logical, with appropriate scientific vocabulary (exposure, rate, adaptation, population), precise enough to follow easily. Minor spelling or grammar slips do not cost a mark unless they harm meaning."
+          }
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "modelNote": "Teaching model, synthetic data. Rates A=2, B=5, C=8 percentage points per hour; individual multipliers 0.9, 1.0, 1.1; loss = rate x multiplier x hours, bounded 0-100%. Hours 0, 2, 4. Mean loss at 4 h: A 8%, B 20%, C 32%. All 0 h values 0%. No mortality threshold. Rates are invented and not assigned to named species."
+  },
+  "markingInstructions": "Mark ONLY the two constructed responses, using the point-by-point marking scheme for each (award each point independently unless it states a dependsOn, in which case award it only if the point it depends on was also awarded) and the rubric level descriptors, which restate the same points as bands. Each rubric row's 'source' states which question's marks it equals; never award a criterion's marks a second time. Check the student's quoted values against their own Investigation Record and the reference values above. Accept scientifically valid alternative wording. Do not penalise spelling unless meaning is unclear. Copy the auto-marked score as given. Return: total score, score by criterion, one strength, one correction, one next step. Keep feedback under 80 words."
+}
