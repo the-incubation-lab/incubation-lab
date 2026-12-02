@@ -109,6 +109,7 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 import { mountActivity } from "../../../../../engine/engine.js?v=31";
 import { getLang } from "../../../../../engine/i18n.js?v=10";
 import "../../../../../engine/weather.js?v=1";
+import { mysteryCard } from "../../../../../engine/game/mystery.js?v=26";
 
 const L = (en, es) => getLang() === "es" ? es : en;
 const TYPES = {
@@ -504,6 +505,18 @@ const simulation = {
 
     /* ----- bonus: Snowline Rescue (3 rounds, explains evidence, no speed reward) ----- */
     const rescue = document.createElement("section"); rescue.className = "sl-rescue"; host.append(rescue);
+    /* Second bonus option: Mystery Game (shared game kit). Own bonus questions, never the assessed Knowledge Check. */
+    rescue.after(mysteryCard({ lang: getLang(), questions: [
+      { q: L("What is a habitat?", "¿Qué es un hábitat?"), options: [L("The place where an organism lives and finds what it needs", "El lugar donde vive un organismo y encuentra lo que necesita"), L("A type of food a plant makes", "Un tipo de alimento que fabrica una planta"), L("The number of animals in a zoo", "El número de animales de un zoo")], answer: 0, hook: L("A habitat provides food, water and shelter.", "Un hábitat ofrece comida, agua y refugio.") },
+      { q: L("Which is an abiotic (non-living) factor in a meadow?", "¿Cuál es un factor abiótico (no vivo) en un prado?"), options: [L("A bumblebee", "Un abejorro"), L("Soil moisture", "La humedad del suelo"), L("A cushion plant", "Una planta en cojín")], answer: 1, hook: L("Abiotic factors are non-living: water, light, temperature, soil.", "Los factores abióticos no tienen vida: agua, luz, temperatura, suelo.") },
+      { q: L("Why do scientists repeat measurements on several plots?", "¿Por qué repiten los científicos las mediciones en varias parcelas?"), options: [L("To make the experiment take longer", "Para que el experimento dure más"), L("To be sure one odd result is not misleading them", "Para asegurarse de que un resultado raro no los engañe"), L("Because one plot is not allowed", "Porque no se permite una sola parcela")], answer: 1, hook: L("Repeats show the pattern is reliable, not a fluke.", "Las repeticiones muestran que el patrón es fiable, no casual.") },
+      { q: L("In a fair test, how many variables do you change on purpose?", "En una prueba justa, ¿cuántas variables cambias a propósito?"), options: [L("Every one", "Todas"), L("Two or three", "Dos o tres"), L("Just one", "Solo una")], answer: 2, hook: L("Change one, measure one, keep the rest the same.", "Cambia una, mide una y mantén el resto igual.") },
+      { q: L("Snow melts earlier on a warm slope. What does that give alpine plants?", "La nieve se derrite antes en una ladera cálida. ¿Qué les da a las plantas alpinas?"), options: [L("A longer growing season", "Una temporada de crecimiento más larga"), L("Less light", "Menos luz"), L("No change at all", "Ningún cambio")], answer: 0, hook: L("More snow-free months means more time to grow.", "Más meses sin nieve significan más tiempo para crecer.") },
+      { q: L("Why is plant height not the same as survival?", "¿Por qué la altura de una planta no es lo mismo que la supervivencia?"), options: [L("Tall plants always survive", "Las plantas altas siempre sobreviven"), L("A plant can be short and still survive, or tall and still be damaged by frost", "Una planta puede ser baja y sobrevivir, o alta y dañarse con la helada"), L("Height is never measured", "La altura nunca se mide")], answer: 1, hook: L("A model of one measurement cannot prove survival.", "Un modelo de una sola medida no puede probar la supervivencia.") },
+      { type: "order", topic: L("Snow cover, shortest to longest", "Cobertura de nieve, de menor a mayor"), q: L("Which comes {pos}?", "¿Cuál es el {pos}?"), pos: "first", items: [L("2 months", "2 meses"), L("4 months", "4 meses"), L("6 months", "6 meses"), L("8 months", "8 meses")], hook: L("2 months is the shortest snow cover.", "2 meses es la cobertura de nieve más corta.") },
+      { type: "match", topic: L("Meadow words", "Palabras del prado"), q: L("Which meaning matches {a}?", "¿Qué significado corresponde a {a}?"), pairs: [[L("Habitat", "Hábitat"), L("Where it lives", "Dónde vive")], [L("Adaptation", "Adaptación"), L("A feature that helps survival", "Un rasgo que ayuda a sobrevivir")], [L("Abiotic", "Abiótico"), L("Non-living factor", "Factor no vivo")], [L("Hypothesis", "Hipótesis"), L("A testable prediction with a reason", "Una predicción comprobable con una razón")]], hook: L("Scientific words give exact meanings.", "Las palabras científicas dan significados exactos.") }
+    ], onFinish(r) { sim.toast(L(`Mystery game complete - score ${r.score}, ${r.accuracy}% accuracy.`, `Juego sorpresa completo - puntaje ${r.score}, ${r.accuracy}% de acierto.`), "info"); } }));
+
     const R = st.rescue = st.rescue || { round: 0, score: 0, started: false };
     const bestS = { A: 2, B: 4, C: 6 };
     function curveSVG(k, label) {
