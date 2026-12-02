@@ -72,6 +72,13 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 [data-reduced-motion=on] .sl-opt{transition:none}
 .sl-tide{margin-top:var(--sp-5)}
 </style>
+<style>
+.lp-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 14px 24px -12px rgba(0,0,0,.4)}
+.lp-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.lp-duo .lp-ph{aspect-ratio:16/9}
+.lp-credit{font-size:.72rem;color:var(--ink-2,#555);margin:.6rem 0 0}
+.sl-obs__card .lp-ph{aspect-ratio:4/3;margin-bottom:.4rem}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-lang="en">Skip to content</a>
@@ -129,15 +136,11 @@ const TDESC = {
 };
 
 /* ---------- SVG helpers ---------- */
-function animalSVG(T, w = 130) {
-  const c = COL[T];
-  const shapes = {
-    A: `<path d="M22 66q4-44 38-44t38 44z" fill="#d9c9a8" stroke="#6b5a3a" stroke-width="3"/><path d="M36 64q3-26 24-26" stroke="#bba67c" stroke-width="3" fill="none"/>`,
-    B: `<path d="M20 66q2-30 40-36t42 36z" fill="#c9a87e" stroke="#6b4a2a" stroke-width="3"/><path d="M34 64q0-24 12-30M50 64q0-26 8-32M66 64q0-24 6-30M82 64q0-20 4-26" stroke="#8a6a3e" stroke-width="3" fill="none"/>`,
-    C: `<ellipse cx="60" cy="52" rx="38" ry="16" fill="#e9a0a0" stroke="#a04848" stroke-width="3"/><path d="M30 44q4-18 14-14M60 38q0-20 10-14M82 44q6-16 14-10" stroke="#a04848" stroke-width="4" fill="none" stroke-linecap="round"/>`
-  };
-  return `<svg viewBox="0 0 120 90" width="${w}" role="img" aria-label="${tname(T)}: ${TDESC[T]()} (${L("fictional", "ficticio")})"><rect y="66" width="120" height="24" fill="#8a8f98"/>${shapes[T]}<rect x="2" y="2" width="26" height="22" rx="6" fill="${c}"/><text x="15" y="19" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="sans-serif">${T}</text></svg>`;
-}
+
+const PHP = "../../../../../assets/photos/";
+const PH = (n, alt) => `<img class="lp-ph" src="${PHP}${n}.jpg" alt="${alt}" loading="lazy">`;
+const CREDIT = (items) => `<p class="lp-credit">${L("Photos", "Fotos")}: ${items} &middot; Wikimedia Commons</p>`;
+function animalSVG(T, w = 130) { return PH({A:"limpet",B:"mussel",C:"anemone"}[T], L("A real animal like this model type (the model animal is fictional)", "Un animal real parecido a este tipo del modelo (el animal del modelo es ficticio)")); }
 function marker(T, x, y, r, extra = "") {
   const c = COL[T];
   if (MARK[T] === "square") return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="${c}" ${extra}/>`;
@@ -179,7 +182,7 @@ function makeScene(wrap) {
   const scene = new T.Scene(); scene.fog = new T.Fog(C(0xcfe3f0), 34, 90);
   const rnd = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
   const canv = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
-  scene.background = canv(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#5f9fd6"); gr.addColorStop(.6, "#bcd9ec"); gr.addColorStop(1, "#f1f1e6"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  scene.background = new T.TextureLoader().load(PHP + "shore.jpg", tx => { tx.encoding = T.sRGBEncoding; }); scene.fog = null;
   const cam = new T.PerspectiveCamera(42, 4 / 3, .1, 160);
   scene.add(new T.HemisphereLight(0xdcecff, 0x8a7a55, .85));
   const sun = new T.DirectionalLight(0xfff1d6, 1.0); sun.position.set(-8, 16, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -278,6 +281,7 @@ const simulation = {
     <p class="q__hint" style="margin-top:.8rem">${L("Tap each card to reveal how the investigation is designed. The animals are fictional and nothing real is dried.", "Toca cada tarjeta para ver cómo está diseñada la investigación. Los animales son ficticios y no se seca nada real.")}</p><div class="sl-obs" id="sl-bits"></div>`;
     const grid = host.querySelector("#sl-bits");
     bits.forEach(b => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `<strong>${b.t}</strong>`; const btn = document.createElement("button"); btn.type = "button"; btn.className = "sl-obs__btn"; btn.textContent = L("Reveal", "Mostrar"); btn.addEventListener("click", () => { btn.textContent = b.d; btn.classList.add("is-done"); }); c.append(btn); grid.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('USFWS (public domain), James St. John (CC BY 2.0), Edwardtbabinski (CC BY 2.5), Nuno Miguel Valente (CC BY 3.0)'));
   },
 
   observation(host, sim) {
@@ -291,6 +295,7 @@ const simulation = {
     TYPES.forEach(Tp => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `${animalSVG(Tp)}<strong>${tname(Tp)} (${L("fictional", "ficticio")})</strong>`;
       cards[Tp].forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sl-obs__btn"; b.textContent = L("Notice something #", "Fíjate en algo n.º ") + (i + 1); b.addEventListener("click", () => { if (b.classList.contains("is-done")) return; b.textContent = n; b.classList.add("is-done"); sim.mark && sim.mark("observed_animals"); }); c.append(b); });
       g.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('USFWS (public domain), James St. John (CC BY 2.0), Edwardtbabinski (CC BY 2.5), Nuno Miguel Valente (CC BY 3.0)'));
   },
 
   investigate(host, sim) {

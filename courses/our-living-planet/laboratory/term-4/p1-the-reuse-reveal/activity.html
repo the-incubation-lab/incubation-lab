@@ -72,6 +72,13 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 [data-reduced-motion=on] .sl-opt{transition:none}
 .sl-claim{margin-top:var(--sp-5)}
 </style>
+<style>
+.lp-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 14px 24px -12px rgba(0,0,0,.4)}
+.lp-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.lp-duo .lp-ph{aspect-ratio:16/9}
+.lp-credit{font-size:.72rem;color:var(--ink-2,#555);margin:.6rem 0 0}
+.sl-obs__card .lp-ph{aspect-ratio:4/3;margin-bottom:.4rem}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-lang="en">Skip to content</a>
@@ -123,9 +130,13 @@ const WCOL = { 0.1: "#2a8f6f", 0.2: "#2f6f8f", 0.4: "#6a4aa5" };
 const WDASH = { 0.1: "6 4", 0.2: "0", 0.4: "2 4" };
 
 /* ---------- SVG helpers ---------- */
-function cupSVG(w = 110) { return `<svg viewBox="0 0 100 100" width="${w}" role="img" aria-label="${L("A disposable cup: used once, then thrown away", "Un vaso desechable: se usa una vez y se tira")}"><path d="M26 22h48l-6 66H32z" fill="#f4f1ea" stroke="#9b9486" stroke-width="3"/><path d="M28 40h44" stroke="#C9453B" stroke-width="8"/><rect x="22" y="16" width="56" height="8" rx="3" fill="#e4dfd2" stroke="#9b9486" stroke-width="2"/></svg>`; }
-function bottleSVG(w = 110) { return `<svg viewBox="0 0 100 100" width="${w}" role="img" aria-label="${L("A reusable bottle: made once, washed and used many times", "Una botella reutilizable: se fabrica una vez y se lava y usa muchas veces")}"><rect x="38" y="8" width="24" height="14" rx="4" fill="#44505c"/><path d="M34 22h32v10q8 6 8 18v38q0 6-6 6H32q-6 0-6-6V50q0-12 8-18z" fill="#4aa3c9" stroke="#2f6f8f" stroke-width="3"/><path d="M34 54h32" stroke="#fff" stroke-width="4" opacity=".6"/></svg>`; }
-function washSVG(w = 110) { return `<svg viewBox="0 0 100 100" width="${w}" role="img" aria-label="${L("Washing the reusable bottle between uses", "Lavar la botella reutilizable entre usos")}"><path d="M14 54h72l-8 32H22z" fill="#b8dff0" stroke="#2f6f8f" stroke-width="3"/><path d="M28 44q8-14 0-24M50 44q8-14 0-30M70 44q8-14 0-24" stroke="#2f6f8f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`; }
+
+const PHP = "../../../../../assets/photos/";
+const PH = (n, alt) => `<img class="lp-ph" src="${PHP}${n}.jpg" alt="${alt}" loading="lazy">`;
+const CREDIT = (items) => `<p class="lp-credit">${L("Photos", "Fotos")}: ${items} &middot; Wikimedia Commons</p>`;
+function cupSVG(w = 110) { return PH("cups", L("Disposable paper cups: used once, then thrown away", "Vasos de papel desechables: se usan una vez y se tiran")); }
+function bottleSVG(w = 110) { return PH("bottles", L("Reusable bottles: made once, used many times", "Botellas reutilizables: se fabrican una vez y se usan muchas veces")); }
+function washSVG(w = 110) { return PH("washing", L("Washing and refilling a reusable bottle", "Lavar y rellenar una botella reutilizable")); }
 
 /* ---------- graph: cumulative impact vs uses ---------- */
 function graphSVG(runs, cursor, W0) {
@@ -246,6 +257,7 @@ const simulation = {
     <p class="q__hint" style="margin-top:.8rem">${L("Tap each card to reveal how the investigation is designed. The units are invented for teaching: they are not kg of CO2, litres or money.", "Toca cada tarjeta para ver cómo está diseñada la investigación. Las unidades están inventadas para enseñar: no son kg de CO2, litros ni dinero.")}</p><div class="sl-obs" id="sl-bits"></div>`;
     const grid = host.querySelector("#sl-bits");
     bits.forEach(b => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `<strong>${b.t}</strong>`; const btn = document.createElement("button"); btn.type = "button"; btn.className = "sl-obs__btn"; btn.textContent = L("Reveal", "Mostrar"); btn.addEventListener("click", () => { btn.textContent = b.d; btn.classList.add("is-done"); }); c.append(btn); grid.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('Alanthebox (CC0), Worlds Direction (CC0), Femivaco (CC BY 4.0)'));
   },
 
   observation(host, sim) {
@@ -259,6 +271,7 @@ const simulation = {
     cards.forEach(cd => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `${cd.svg}<strong>${cd.name}</strong>`;
       cd.notes.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sl-obs__btn"; b.textContent = L("Notice something #", "Fíjate en algo n.º ") + (i + 1); b.addEventListener("click", () => { if (b.classList.contains("is-done")) return; b.textContent = n; b.classList.add("is-done"); sim.mark && sim.mark("observed_containers"); }); c.append(b); });
       g.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('Alanthebox (CC0), Worlds Direction (CC0), Femivaco (CC BY 4.0)'));
   },
 
   investigate(host, sim) {

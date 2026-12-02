@@ -26,7 +26,7 @@ const STORE = "dl-a11y-v1";
 const ENGINE_URL = new URL(".", import.meta.url);           // .../engine/
 const DYSLEXIA_CSS = new URL("vendor/fonts/dyslexia-font.css", ENGINE_URL).href;
 
-const DEFAULTS = { textSize: "m", dyslexia: false, tint: "paper", motion: "auto", tts: false, esRegion: "auto", esGender: "any", enAccent: "auto", enGender: "any", natural: true, spacing: "normal", plain: false, ruler: false };
+const DEFAULTS = { textSize: "m", dyslexia: false, tint: "paper", motion: "auto", tts: true, esRegion: "auto", esGender: "any", enAccent: "auto", enGender: "any", natural: true, spacing: "normal", plain: false, ruler: false };
 
 const TEXT_SIZES = () => [
   ["s", t("a11y.size.s"), "A"], ["m", t("a11y.size.m"), "A"], ["l", t("a11y.size.l"), "A"], ["xl", t("a11y.size.xl"), "A"],

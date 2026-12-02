@@ -72,6 +72,13 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 [data-reduced-motion=on] .sl-opt{transition:none}
 .sl-drop{margin-top:var(--sp-5)}
 </style>
+<style>
+.lp-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 14px 24px -12px rgba(0,0,0,.4)}
+.lp-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.lp-duo .lp-ph{aspect-ratio:16/9}
+.lp-credit{font-size:.72rem;color:var(--ink-2,#555);margin:.6rem 0 0}
+.sl-obs__card .lp-ph{aspect-ratio:4/3;margin-bottom:.4rem}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-lang="en">Skip to content</a>
@@ -126,15 +133,13 @@ const MODEL = (R, c) => { const I = c / 100; const f = x => Math.round(x * 100) 
 const fmt = v => (Math.round(v * 10) / 10).toString();
 
 /* ---------- small SVG helpers ---------- */
-function houseSVG(w = 120) {
-  return `<svg viewBox="0 0 120 90" width="${w}" role="img" aria-label="${L("A roof: a hard, impervious surface", "Un tejado: una superficie dura e impermeable")}"><rect y="70" width="120" height="20" fill="#8c96a3"/><rect x="24" y="36" width="72" height="36" fill="#e9d8b8"/><path d="M14 38L60 8l46 30z" fill="#b5483a"/><rect x="52" y="48" width="16" height="24" fill="#7a5a3a"/><path d="M104 40q6 18 0 34" stroke="#2a8fb5" stroke-width="3" fill="none" stroke-dasharray="3 4"/></svg>`;
-}
-function gardenSVG(w = 120) {
-  return `<svg viewBox="0 0 120 90" width="${w}" role="img" aria-label="${L("A planted garden: a pervious surface", "Un jardín plantado: una superficie permeable")}"><rect y="50" width="120" height="40" fill="#7a5c3a"/><rect y="46" width="120" height="10" fill="#4c9a56"/><circle cx="30" cy="40" r="14" fill="#3f8f4e"/><circle cx="62" cy="34" r="17" fill="#58a860"/><circle cx="94" cy="42" r="13" fill="#3f8f4e"/><path d="M40 8v52M70 4v56M96 12v48" stroke="#2a8fb5" stroke-width="3" stroke-dasharray="3 5"/><circle cx="40" cy="64" r="3" fill="#2a8fb5"/><circle cx="70" cy="70" r="3" fill="#2a8fb5"/></svg>`;
-}
-function roadSVG(w = 120) {
-  return `<svg viewBox="0 0 120 90" width="${w}" role="img" aria-label="${L("A road: a hard, impervious surface", "Una calle: una superficie dura e impermeable")}"><rect width="120" height="90" fill="#bcc3cb"/><rect y="28" width="120" height="34" fill="#4a4f57"/><path d="M0 45h120" stroke="#f2e6a0" stroke-width="3" stroke-dasharray="14 10"/><path d="M20 62q30 8 80 6" stroke="#2a8fb5" stroke-width="3" fill="none" stroke-dasharray="3 4"/></svg>`;
-}
+
+const PHP = "../../../../../assets/photos/";
+const PH = (n, alt) => `<img class="lp-ph" src="${PHP}${n}.jpg" alt="${alt}" loading="lazy">`;
+const CREDIT = (items) => `<p class="lp-credit">${L("Photos", "Fotos")}: ${items} &middot; Wikimedia Commons</p>`;
+function houseSVG(w = 120) { return PH("roof", L("A roof: a hard, impervious surface", "Un tejado: una superficie dura e impermeable")); }
+function gardenSVG(w = 120) { return PH("lawn", L("A lawn and garden: a pervious surface", "Un jardín con césped: una superficie permeable")); }
+function roadSVG(w = 120) { return PH("road", L("A road: a hard, impervious surface", "Una calle: una superficie dura e impermeable")); }
 
 /* ---------- graph: runoff vs impervious cover ---------- */
 function graphSVG(runs) {
@@ -169,7 +174,7 @@ function makeScene(wrap) {
   const scene = new T.Scene(); scene.fog = new T.Fog(C(0xcfe3f0), 32, 80);
   const rnd = (() => { let a = 11; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
   const canv = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
-  scene.background = canv(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#6aa6d8"); gr.addColorStop(.6, "#bcd9ec"); gr.addColorStop(1, "#e8f1f4"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  scene.background = new T.TextureLoader().load(PHP + "valley.jpg", tx => { tx.encoding = T.sRGBEncoding; }); scene.fog = null;
   const cam = new T.PerspectiveCamera(42, 4 / 3, .1, 160);
   scene.add(new T.HemisphereLight(0xdcecff, 0x7a6a45, .8));
   const sun = new T.DirectionalLight(0xfff1d6, 1.0); sun.position.set(9, 18, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -301,6 +306,7 @@ const simulation = {
     <p class="q__hint" style="margin-top:.8rem">${L("Tap each card to reveal how the investigation is designed.", "Toca cada tarjeta para ver cómo está diseñada la investigación.")}</p><div class="sl-obs" id="sl-bits"></div>`;
     const grid = host.querySelector("#sl-bits");
     bits.forEach(b => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `<strong>${b.t}</strong>`; const btn = document.createElement("button"); btn.type = "button"; btn.className = "sl-obs__btn"; btn.textContent = L("Reveal", "Mostrar"); btn.addEventListener("click", () => { btn.textContent = b.d; btn.classList.add("is-done"); }); c.append(btn); grid.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('National Park Service (public domain), Marco Dias (CC BY 3.0), W.carter (CC0), Tree Lawn (CC0)'));
   },
 
   observation(host, sim) {
@@ -314,6 +320,7 @@ const simulation = {
     cards.forEach(cd => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `${cd.svg}<strong>${cd.name}</strong>`;
       cd.notes.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sl-obs__btn"; b.textContent = L("Notice something #", "Fíjate en algo n.º ") + (i + 1); b.addEventListener("click", () => { if (b.classList.contains("is-done")) return; b.textContent = n; b.classList.add("is-done"); sim.mark && sim.mark("observed_surfaces"); }); c.append(b); });
       g.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('National Park Service (public domain), Marco Dias (CC BY 3.0), W.carter (CC0), Tree Lawn (CC0)'));
   },
 
   investigate(host, sim) {

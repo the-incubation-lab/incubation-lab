@@ -58,7 +58,7 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 </footer>
 <script type="module">
 import {{ getLang }} from "{root}engine/i18n.js?v=10";
-import "{root}engine/accessibility.js?v=21";
+import "{root}engine/accessibility.js?v=22";
 import "{root}engine/weather.js?v=1";
 const ES = getLang() === "es";
 const X = o => (typeof o === "string" ? o : (ES ? o.es : o.en));

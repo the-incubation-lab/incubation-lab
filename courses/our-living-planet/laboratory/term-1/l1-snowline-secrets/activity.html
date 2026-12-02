@@ -71,6 +71,13 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 @media(prefers-reduced-motion:reduce){.sl-opt{transition:none}}
 [data-reduced-motion=on] .sl-opt{transition:none}
 </style>
+<style>
+.lp-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 14px 24px -12px rgba(0,0,0,.4)}
+.lp-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.lp-duo .lp-ph{aspect-ratio:16/9}
+.lp-credit{font-size:.72rem;color:var(--ink-2,#555);margin:.6rem 0 0}
+.sl-obs__card .lp-ph{aspect-ratio:4/3;margin-bottom:.4rem}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-lang="en">Skip to content</a>
@@ -130,20 +137,11 @@ const glyph = (k, s = 16, c) => {
 };
 
 /* ---------- plant icon (Observation/Rescue) drawn as simple side-on SVG ---------- */
-function plantSVG(k) {
-  const c = TYPES[k].color;
-  const ground = `<path d="M0 100h200v20H0z" fill="#8a6f4d"/><path d="M0 100h200" stroke="#5f4a30" stroke-width="3"/>`;
-  if (k === "A") return `<svg viewBox="0 0 200 120" role="img" aria-label="${L("Cushion plant", "Planta en cojín")}">${ground}
-    <ellipse cx="100" cy="84" rx="52" ry="22" fill="${c}"/><ellipse cx="82" cy="78" rx="30" ry="18" fill="#58a860"/><ellipse cx="120" cy="80" rx="26" ry="16" fill="#4a9a58"/>
-    <circle cx="86" cy="68" r="3" fill="#fff"/><circle cx="108" cy="64" r="3" fill="#fff"/><circle cx="124" cy="72" r="3" fill="#fff"/></svg>`;
-  if (k === "B") {
-    let b = ""; for (let i = 0; i < 17; i++) { const x = 70 + i * 4, h = 40 + ((i * 7) % 5) * 7, l = (i - 8) * 3; b += `<path d="M${x} 100 Q${x + l * .3} ${100 - h * .6} ${x + l} ${100 - h}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`; }
-    return `<svg viewBox="0 0 200 120" role="img" aria-label="${L("Tussock grass", "Hierba en macolla")}">${ground}${b}</svg>`;
-  }
-  return `<svg viewBox="0 0 200 120" role="img" aria-label="${L("Creeping mat plant", "Planta rastrera")}">${ground}
-    <ellipse cx="60" cy="96" rx="26" ry="5" fill="${c}"/><ellipse cx="100" cy="94" rx="30" ry="6" fill="#33a0aa"/><ellipse cx="140" cy="96" rx="26" ry="5" fill="${c}"/>
-    <path d="M100 94 Q96 74 104 56 Q112 44 100 34" stroke="${c}" stroke-width="3" fill="none"/><ellipse cx="94" cy="70" rx="9" ry="4" fill="#33a0aa"/><ellipse cx="108" cy="54" rx="9" ry="4" fill="${c}"/><circle cx="100" cy="32" r="4" fill="#b565c9"/></svg>`;
-}
+
+const PHP = "../../../../../assets/photos/";
+const PH = (n, alt) => `<img class="lp-ph" src="${PHP}${n}.jpg" alt="${alt}" loading="lazy">`;
+const CREDIT = (items) => `<p class="lp-credit">${L("Photos", "Fotos")}: ${items} &middot; Wikimedia Commons</p>`;
+function plantSVG(k) { return `${PH({A:"cushion",B:"tussock",C:"willow"}[k], {A:L("Cushion plant","Planta en cojín"),B:L("Alpine grass","Hierba alpina"),C:L("Creeping willow","Sauce rastrero")}[k])}`; }
 
 /* ---------- graph ---------- */
 function graphSVG(runs, opt = {}) {
@@ -183,7 +181,7 @@ function makeScene(wrap, cb) {
   const U = 0.16;                                   /* world units per cm */
   const rnd = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
   const canv = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t; };
-  scene.background = canv(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#5f9fd6"); gr.addColorStop(.6, "#b9d9ee"); gr.addColorStop(1, "#e8f1f4"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  scene.background = new T.TextureLoader().load(PHP + "land-mountain.jpg", tx => { tx.encoding = T.sRGBEncoding; }); scene.fog = null;
   const cam = new T.PerspectiveCamera(42, 4 / 3, .1, 200);
   scene.add(new T.HemisphereLight(0xdcecff, 0x7a6a45, .75));
   const sun = new T.DirectionalLight(0xfff1d6, 1.1); sun.position.set(10, 16, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -348,21 +346,12 @@ const simulation = {
       { t: L("What is measured", "Qué se mide"), d: L("End-of-season shoot height in cm, separately for plant types A, B and C.", "Altura final del brote en cm, por separado para las plantas A, B y C.") },
       { t: L("What stays the same", "Qué se mantiene"), d: L("Soil, light in exposed months, water, starting size and plant number. Change snow duration only.", "Suelo, luz de los meses sin nieve, agua, tamaño inicial y número de plantas. Solo cambia la nieve.") }
     ];
-    host.innerHTML = `<svg viewBox="0 0 520 190" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#9ec9e8,#e6f1f6)" role="img" aria-label="${L("Mountain with a snowline above an alpine meadow", "Montaña con línea de nieve sobre un prado alpino")}">
-      <path d="M0 190V110L90 50L170 100L270 20L380 105L460 60L520 100V190z" fill="#8c96a3"/>
-      <path d="M270 20L236 52Q268 62 292 50z" fill="#fff"/><path d="M90 50L66 72Q90 80 108 70z" fill="#fff"/><path d="M460 60l-22 18q22 8 40 0z" fill="#fff"/>
-      <path d="M0 190V132Q120 112 260 134T520 126V190z" fill="#fff"/>
-      <path d="M0 190V158Q120 140 260 160T520 152V190z" fill="#4c9a56"/>
-      <g stroke="#3b6b3f" stroke-width="2" stroke-dasharray="6 5"><path d="M0 134Q120 114 260 136T520 128" fill="none" stroke="#2a6f9a"/></g>
-      <text x="16" y="122" font-size="12" font-weight="700" fill="#1d4f77">${L("snowline", "línea de nieve")}</text>
-      <g transform="translate(380 130) scale(.34)">${plantSVG("A").replace(/<svg[^>]*>|<\/svg>/g, "")}</g>
-      <g transform="translate(300 132) scale(.34)">${plantSVG("B").replace(/<svg[^>]*>|<\/svg>/g, "")}</g>
-      <g transform="translate(220 130) scale(.34)">${plantSVG("C").replace(/<svg[^>]*>|<\/svg>/g, "")}</g>
-    </svg>
+    host.innerHTML = `<div class="lp-duo">${PH("land-mountain", L("Alpine meadow with snow patches", "Prado alpino con manchas de nieve"))}${PH("cushion", L("A cushion plant in flower beside melting snow", "Una planta en cojín en flor junto a la nieve que se derrite"))}</div>
     <p class="q__hint" style="margin-top:.8rem">${L("Tap each card to reveal how the investigation is designed.", "Toca cada tarjeta para ver cómo está diseñada la investigación.")}</p>
     <div class="sl-obs" id="sl-bits"></div>`;
     const grid = host.querySelector("#sl-bits");
     bits.forEach(b => { const c = document.createElement("div"); c.className = "sl-obs__card"; c.innerHTML = `<strong>${b.t}</strong>`; const btn = document.createElement("button"); btn.type = "button"; btn.className = "sl-obs__btn"; btn.textContent = L("Reveal", "Mostrar"); btn.addEventListener("click", () => { btn.textContent = b.d; btn.classList.add("is-done"); if (sim.ttsEnabled && sim.ttsEnabled()) sim.speak(b.d); }); c.append(btn); grid.append(c); });
+    host.insertAdjacentHTML("beforeend", CREDIT('Olympic National Park (public domain), Bouke ten Cate (CC BY 4.0), Robert Flogaus-Faust (CC BY 4.0), Indigo Wolfsbane (public domain)'));
   },
 
   observation(host, sim) {
@@ -378,6 +367,7 @@ const simulation = {
       notes[k].forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sl-obs__btn"; b.textContent = L("Notice something #", "Fíjate en algo n.º ") + (i + 1); b.addEventListener("click", () => { if (b.classList.contains("is-done")) return; b.textContent = n; b.classList.add("is-done"); if (sim.ttsEnabled && sim.ttsEnabled()) sim.speak(n); }); c.append(b); });
       g.append(c);
     });
+    host.insertAdjacentHTML("beforeend", CREDIT('Olympic National Park (public domain), Bouke ten Cate (CC BY 4.0), Robert Flogaus-Faust (CC BY 4.0), Indigo Wolfsbane (public domain)'));
   },
 
   investigate(host, sim) {
