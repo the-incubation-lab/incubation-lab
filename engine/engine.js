@@ -361,7 +361,7 @@ export async function mountActivity({ simulation = {} } = {}) {
   const assessmentMode = config.assessmentMode === "assessed" ? "assessed" : "formative";
   const isTeacherView = new URLSearchParams(location.search).get("teacher") === "1";
 
-  document.title = `${config.title} — Discovery Lab`;
+  document.title = `${config.title} — Incubation Lab`;
   if (config.ageBand) document.documentElement.setAttribute("data-age-band", config.ageBand);
   if (config.theme) document.documentElement.setAttribute("data-theme", config.theme);
 
