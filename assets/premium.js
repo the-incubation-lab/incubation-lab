@@ -37,7 +37,7 @@
   }
   function pdfNote() {
     var hero = document.querySelector(".olp-hero"); if (!hero || document.querySelector(".pm-pdf") || !/\/courses\/our-living-planet\/(concept|syllabus|project|laboratory)\//.test(location.pathname)) return;
-    var a = document.querySelector('a[href$=".pdf"]'), n = document.createElement("div"); n.className = "pm-pdf";
+    var a = hero.querySelector('a[href$=".pdf"], a[download]') ? null : document.querySelector('a[href$=".pdf"]'), n = document.createElement("div"); n.className = "pm-pdf";
     var ic = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="#fff" stroke="#c9453b" stroke-width="2.5"/><path d="M10 12h12M10 17h12M10 22h7" stroke="#c9453b" stroke-width="2.5" stroke-linecap="round"/></svg>';
     n.innerHTML = ic + "<span>" + T("Summary view. The PDF has the full detail.", "Vista resumida. El PDF tiene todo el detalle.") + "</span>" + (a ? '<a href="' + a.getAttribute("href") + '" target="_blank" rel="noopener">' + T("Open the PDF", "Abrir el PDF") + "</a>" : "");
     hero.after(n);
