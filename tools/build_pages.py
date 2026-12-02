@@ -27,7 +27,7 @@ def shell(depth, title_en, title_es, body, crumbs, script="", engine_extra=""):
 <link rel="stylesheet" href="{root}engine/style.css?v=38">
 <link rel="stylesheet" href="{root}assets/olp.css?v=1">
 <link rel="stylesheet" href="{root}assets/premium.css?v=5">
-<script src="{root}assets/premium.js?v=6" defer></script>
+<script src="{root}assets/premium.js?v=7" defer></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%2323805F' stroke-width='4'/><ellipse cx='32' cy='36' rx='11' ry='14' fill='%23E3B230'/></svg>">
 <script>
 (function(){{try{{var p=JSON.parse(localStorage.getItem('dl-a11y-v1')||'{{}}');var r=document.documentElement;

@@ -28,8 +28,10 @@
 
   function clampCards() {
     document.querySelectorAll(".olp-card p, .olp-sub").forEach(function (p) {
-      if (p.__c || p.closest("a.olp-tile") || p.textContent.length < 170) return; p.__c = true;
+      if (p.__c || p.closest("a.olp-tile") || p.textContent.length < 170 || p.offsetParent === null) return;
       p.classList.add("pm-clamp");
+      if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("pm-clamp"); p.__c = true; return; }
+      p.__c = true;
       var b = document.createElement("button"); b.type = "button"; b.className = "pm-more"; b.textContent = T("More", "Más");
       b.addEventListener("click", function () { var open = p.classList.toggle("pm-clamp"); b.textContent = open ? T("More", "Más") : T("Less", "Menos"); });
       p.after(b);
