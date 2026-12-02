@@ -42,3 +42,24 @@ a.olp-tile:hover .olp-tile__ic{transform:scale(1.06)}
 [data-reduced-motion=on] .pm-rv{opacity:1;transform:none;transition:none}
 [data-reduced-motion=on] .pm-caret::after{animation:none}
 @media(prefers-reduced-motion:reduce){.pm-rv{opacity:1;transform:none;transition:none}}
+
+/* 3D buttons */
+.btn,.pm-more,.pm-pdf a,.lang button,.olp-tile__go{position:relative;border:0!important;transform:translateY(0);transition:transform .12s,box-shadow .12s,filter .12s}
+.btn{background:linear-gradient(180deg,#35a47c,#23805f)!important;color:#fff!important;box-shadow:0 5px 0 #145a42,0 12px 18px -6px rgba(15,61,46,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn--signal{background:linear-gradient(180deg,#f0c04a,#d49a14)!important;color:#2B3036!important;box-shadow:0 5px 0 #946a08,0 12px 18px -6px rgba(120,80,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn--ghost{background:linear-gradient(180deg,#fff,#e9efec)!important;color:#1d4d3c!important;box-shadow:0 5px 0 #b3c4bc,0 12px 18px -8px rgba(15,61,46,.35),inset 0 1px 0 #fff}
+.btn:hover:not(:disabled),.pm-more:hover,.pm-pdf a:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.btn:active:not(:disabled),.pm-more:active,.pm-pdf a:active{transform:translateY(4px);filter:none}
+.btn:active:not(:disabled){box-shadow:0 1px 0 #145a42,inset 0 2px 4px rgba(0,0,0,.25)}
+.pm-more{background:linear-gradient(180deg,#f1faf6,#d4ebe1);box-shadow:0 3px 0 #9cc7b6,inset 0 1px 0 #fff}
+.pm-pdf a{background:linear-gradient(180deg,#35a47c,#23805f);box-shadow:0 4px 0 #145a42,inset 0 1px 0 rgba(255,255,255,.35)}
+.lang button{border-radius:999px;background:linear-gradient(180deg,#fff,#e6eeea);box-shadow:0 3px 0 #b3c4bc}
+.lang button[aria-pressed=true],.lang button.on{background:linear-gradient(180deg,#35a47c,#23805f);color:#fff;box-shadow:0 3px 0 #145a42}
+.tile,.olp-card{transform-style:preserve-3d}
+a.tile{box-shadow:0 6px 0 #cfe0d8,0 22px 34px -16px rgba(15,61,46,.4)!important}
+a.tile:hover{transform:translateY(-5px)!important;box-shadow:0 11px 0 #cfe0d8,0 30px 40px -16px rgba(15,61,46,.45)!important}
+a.tile:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #cfe0d8!important}
+a.olp-tile{box-shadow:0 5px 0 #cfe0d8,0 18px 30px -16px rgba(15,61,46,.4)}
+a.olp-tile:active{transform:translateY(3px);box-shadow:0 1px 0 #cfe0d8}
+.pm-nav a{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pm-nav a:active{transform:translateY(2px);box-shadow:none}

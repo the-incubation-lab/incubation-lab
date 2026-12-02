@@ -46,7 +46,7 @@ a.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 footer{padding:28px clamp(16px,4vw,40px);color:var(--ink-3);text-align:center;font-size:.92rem}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="assets/premium.css?v=1">
+<link rel="stylesheet" href="assets/premium.css?v=2">
 <script src="assets/premium.js?v=2" defer></script>
 </head>
 <body>
@@ -99,7 +99,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--ink-3);text-align:center;fo
       el.className="tile"+(soon?" is-soon":"");
       if(!soon)el.href=c.url;
       var kw=(lang==="es"&&c.keywords_es)||c.keywords||[];
-      if(c.image){var im=document.createElement("img");im.src=c.image;im.alt="";im.style.cssText="display:block;width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem .8rem;height:auto;border-radius:16px 16px 0 0";el.appendChild(im)}
+      if(c.image){var im=document.createElement("img");im.src=c.image+"?v=2";im.alt="";im.style.cssText="display:block;width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem .8rem;height:170px;object-fit:cover;border-radius:16px 16px 0 0";el.appendChild(im)}
       var h=document.createElement("h3");h.textContent=(lang==="es"&&c.name_es)||c.name;
       var p=document.createElement("p");p.textContent=(lang==="es"&&c.blurb_es)||c.blurb;
       var chips=document.createElement("div");chips.className="chips";
@@ -109,7 +109,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--ink-3);text-align:center;fo
     });
   }
   document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;lang=b.dataset.set;localStorage.setItem("il-lang",lang);apply()});
-  fetch("data/courses.json").then(function(r){return r.json()}).then(function(d){data=d;apply()}).catch(function(){apply()});
+  fetch("data/courses.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){data=d;apply()}).catch(function(){apply()});
   apply();
 })();
 </script>
