@@ -66,3 +66,32 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   new MutationObserver(function () { clearTimeout(init.t); init.t = setTimeout(function () { clampCards(); if (io) document.querySelectorAll(".olp-card:not(.pm-rv),.tile:not(.pm-rv)").forEach(function (c) { c.classList.add("pm-rv"); io.observe(c); }); }, 150); }).observe(document.body, { childList: true, subtree: true });
 })();
+
+/* real photos: licence-checked public-domain images from Wikimedia Commons */
+(function(){
+  var sc=document.currentScript,base=sc?sc.src.replace(/assets\/premium\.js.*$/,""):"/";
+  var P={
+    land:{img:"land-mountain",en:"Land",es:"Tierra",by:"Olympic National Park (NPS)",pg:"Glaciers_sunny_day_snow_mountains_science_NPS_photo_2011_(17288368256).jpg"},
+    fresh:{img:"fresh-lake",en:"Freshwater",es:"Agua dulce",by:"BLM Oregon & Washington",pg:"Dawn_at_Muddy_Lake,_New_River_ACEC_(15700774801).jpg"},
+    ocean:{img:"ocean-reef",en:"Ocean",es:"Océano",by:"Jim E. Maragos, US Fish and Wildlife Service",pg:"Colorful_underwater_landscape_of_a_coral_reef.jpg"},
+    people:{img:"people-solar",en:"Planet and People",es:"Planeta y personas",by:"Dennis Schroeder, NREL",pg:"Solar_panels_in_the_desert.jpg"}
+  };
+  var L=function(){return document.documentElement.lang==="es"?"es":"en"};
+  function src(k){return base+"assets/photos/"+P[k].img+".jpg"}
+  function cap(k){var p=P[k];return '<figcaption><b>'+p[L()]+'</b><small>Photo: '+p.by+' · public domain · <a href="https://commons.wikimedia.org/wiki/File:'+p.pg+'" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>'}
+  function banner(k){var f=document.createElement("figure");f.className="pm-photo";f.innerHTML='<img src="'+src(k)+'" alt="" loading="lazy">'+cap(k);return f}
+  function strip(){var d=document.createElement("div");d.className="pm-strip";["land","fresh","ocean","people"].forEach(function(k){var f=document.createElement("figure");f.innerHTML='<img src="'+src(k)+'" alt="" loading="lazy"><figcaption><b>'+P[k][L()]+'</b></figcaption>';d.appendChild(f)});return d}
+  function go(){
+    var p=location.pathname,rel=p.replace(base.replace(/^https?:\/\/[^/]+/,""),"");
+    if(document.querySelector(".pm-photo,.pm-strip"))return;
+    var hero=document.querySelector(".olp-hero"),after=document.querySelector(".pm-pdf")||hero;
+    if(rel===""||rel==="index.html"){var g=document.getElementById("grid");if(g)g.after(strip());return}
+    var m=rel.match(/^courses\/our-living-planet\/(concept|syllabus|project|laboratory)\/(?:term-(\d))?/);
+    if(rel==="courses/our-living-planet/"||rel==="courses/our-living-planet/index.html"){if(hero)hero.after(strip());return}
+    if(!m||!after)return;
+    var k={concept:"land",syllabus:"fresh",project:"people",laboratory:"ocean"}[m[1]];
+    if(m[2])k={1:"land",2:"fresh",3:"ocean",4:"people"}[m[2]];
+    after.after(banner(k));
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
