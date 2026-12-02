@@ -506,7 +506,7 @@ def concept():
 </section>
 
 <section>
-  <h2 class="olp-h2">{T("Why it works for the school", "Por qué funciona para el colegio")}</h2>
+  <h2 class="olp-h2">{T("Suggested 2027 plan", "Plan sugerido 2027")}</h2>
   <div class="olp-grid">{sc_html}</div>
 </section>
 
@@ -551,7 +551,7 @@ inq(0);
 const FIELD=[{{t:{{en:'1 · Question',es:'1 · Pregunta'}},s:{{en:'Choose and plan',es:'Elige y planifica'}},d:{{en:'Students choose one manageable question from the project bank (or propose their own), record a prediction and plan a safe, feasible method.',es:'Los estudiantes eligen una pregunta manejable del banco de proyectos (o proponen la suya), registran una predicción y planifican un método seguro y viable.'}}}},
  {{t:{{en:'2 · Evidence',es:'2 · Evidencia'}},s:{{en:'Investigate and analyse',es:'Investiga y analiza'}},d:{{en:'They collect original observations or model evidence, compare results, check units and name the limitations, with feedback in a 15-minute tutorial.',es:'Reúnen observaciones originales o evidencia del modelo, comparan resultados, revisan unidades y nombran las limitaciones, con retroalimentación en una tutoría de 15 minutos.'}}}},
  {{t:{{en:'3 · Showcase',es:'3 · Presentación'}},s:{{en:'Present a recommendation',es:'Presenta una recomendación'}},d:{{en:'A 3-4 minute documentary or model walkthrough and a short oral defence: one conclusion, two pieces of evidence, one limitation and a next step.',es:'Un documental o recorrido del modelo de 3-4 minutos y una breve defensa oral: una conclusión, dos evidencias, una limitación y un siguiente paso.'}}}},
- {{t:{{en:'15 min',es:'15 min'}},s:{{en:'One-to-one tutorials',es:'Tutorías individuales'}},d:{{en:'Evenings, New Zealand time. Students send their work beforehand; the teacher reviews it and gives feedback live. Teacher-recorded lessons and milestones carry the rest of the block.',es:'Por las tardes, hora de Nueva Zelanda. Los estudiantes envían su trabajo antes; el profesor lo revisa y da retroalimentación en directo. Las lecciones grabadas y los hitos sostienen el resto del bloque.'}}}}];
+ {{t:{{en:'15 min',es:'15 min'}},s:{{en:'One-to-one tutorials',es:'Tutorías individuales'}},d:{{en:'From 4 June 2027, for the four weeks that follow (June 2027). Evenings, New Zealand time. Students send their work beforehand; the teacher reviews it and gives feedback live. Teacher-recorded lessons and milestones carry the rest of the block.',es:'Desde el 4 de junio de 2027, durante las cuatro semanas siguientes (junio de 2027). Por las tardes, hora de Nueva Zelanda. Los estudiantes envían su trabajo antes; el profesor lo revisa y da retroalimentación en directo. Las lecciones grabadas y los hitos sostienen el resto del bloque.'}}}}];
 const fe=document.getElementById('olp-field');
 FIELD.forEach((f,i)=>{{ const b=document.createElement('button'); b.type='button'; b.className='olp-stepb'; b.innerHTML='<b>'+X(f.t)+'</b><small>'+X(f.s)+'</small>'; b.addEventListener('click',()=>{{ fe.querySelectorAll('.olp-stepb').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); document.getElementById('olp-fielddet').innerHTML='<h3>'+X(f.t)+': '+X(f.s)+'</h3><p>'+X(f.d)+'</p>'; }}); fe.append(b); if(i===0) b.click(); }});
 """.replace('aria-label="{}"', 'aria-label=""')
