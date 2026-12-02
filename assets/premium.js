@@ -28,7 +28,7 @@
 
   function clampCards() {
     document.querySelectorAll(".olp-card p, .olp-sub").forEach(function (p) {
-      if (p.__c || p.closest("a.olp-tile") || p.textContent.length < 170 || p.offsetParent === null) return;
+      if (p.__c || p.closest("a.olp-tile") || p.textContent.length < 120 || p.offsetParent === null) return;
       p.classList.add("pm-clamp");
       if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("pm-clamp"); p.__c = true; return; }
       p.__c = true;
@@ -38,12 +38,45 @@
     });
   }
   function pdfNote() {
-    var hero = document.querySelector(".olp-hero"); if (!hero || document.querySelector(".pm-pdf") || !/\/courses\/our-living-planet\/(concept|syllabus|project|laboratory)\//.test(location.pathname)) return;
-    var a = hero.querySelector('a[href$=".pdf"], a[download]') ? null : document.querySelector('a[href$=".pdf"]'), n = document.createElement("div"); n.className = "pm-pdf";
-    var ic = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="4" fill="#fff" stroke="#c9453b" stroke-width="2.5"/><path d="M10 12h12M10 17h12M10 22h7" stroke="#c9453b" stroke-width="2.5" stroke-linecap="round"/></svg>';
-    n.innerHTML = ic + "<span>" + T("Summary view. The PDF has the full detail.", "Vista resumida. El PDF tiene todo el detalle.") + "</span>" + (a ? '<a href="' + a.getAttribute("href") + '" target="_blank" rel="noopener">' + T("Open the PDF", "Abrir el PDF") + "</a>" : "");
-    hero.after(n);
+    document.querySelectorAll('a[href$=".pdf"]').forEach(function (a) {
+      if (a.__n || a.closest(".pm-nav")) return; a.__n = true;
+      a.removeAttribute("download"); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
+      var row = a.parentElement, hasNote = row && row.querySelector(".pm-pdfnote");
+      if (!hasNote && /\/courses\/our-living-planet\/(concept|syllabus|project|laboratory)\//.test(location.pathname)) {
+        var s = document.createElement("span"); s.className = "pm-pdfnote";
+        s.textContent = T("The PDF has the full detail.", "El PDF tiene todo el detalle.");
+        a.after(s);
+      }
+    });
   }
+  /* PDF links: open in a new tab AND download, both at once */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$=".pdf"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    window.open(a.href, "_blank", "noopener");
+    var d = document.createElement("a"); d.href = a.href; d.download = a.href.split("/").pop(); d.style.display = "none";
+    document.body.appendChild(d); d.click(); setTimeout(function () { d.remove(); }, 500);
+  });
+  /* balanced grids: never a loose last card */
+  function balance() {
+    document.querySelectorAll(".olp-grid, .pm-strip").forEach(function (g) {
+      var kids = [].filter.call(g.children, function (k) { return !k.hidden && getComputedStyle(k).display !== "none"; }), n = kids.length;
+      g.style.gridTemplateColumns = ""; kids.forEach(function (k) { k.style.gridColumn = ""; });
+      if (n < 3) return;
+      var cols = getComputedStyle(g).gridTemplateColumns.split(" ").length, w = g.clientWidth;
+      if (cols < 2 || n <= cols || n % cols === 0) return;
+      var best = 0, cand = [];
+      for (var c = Math.min(n, cols + 1); c >= 2; c--) if (w / c >= 190) cand.push(c);
+      cand.sort(function (a, b) { return Math.abs(a - cols) - Math.abs(b - cols); });
+      for (var q = 0; q < cand.length; q++) if (n % cand[q] === 0) { best = cand[q]; break; }
+      if (!best) for (q = 0; q < cand.length; q++) if (n % cand[q] >= 2) { best = cand[q]; break; }
+      if (best) g.style.gridTemplateColumns = "repeat(" + best + ",minmax(0,1fr))";
+      if (n % (best || cols) === 1) kids[n - 1].style.gridColumn = "1 / -1";
+    });
+  }
+  addEventListener("resize", function () { clearTimeout(balance.t); balance.t = setTimeout(balance, 120); });
+  addEventListener("load", balance);
   function mobileNav() {
     if (!/\/courses\/our-living-planet\//.test(location.pathname) || document.querySelector(".pm-nav")) return;
     var p = location.pathname, R = base + "courses/our-living-planet/";
@@ -59,14 +92,14 @@
     document.body.appendChild(nav);
   }
   function init() {
-    pdfNote(); clampCards(); mobileNav();
+    pdfNote(); clampCards(); mobileNav(); balance(); setTimeout(balance, 600);
     if (io) {
       document.querySelectorAll("h1").forEach(function (h) { if (!h.closest(".sl-lab, .site-head")) io.observe(h); });
       document.querySelectorAll(".olp-card,.olp-proj,.olp-seq,.olp-stat,.tile,.olp-detail").forEach(function (c) { c.classList.add("pm-rv"); io.observe(c); });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  new MutationObserver(function () { clearTimeout(init.t); init.t = setTimeout(function () { clampCards(); if (io) document.querySelectorAll(".olp-card:not(.pm-rv),.tile:not(.pm-rv)").forEach(function (c) { c.classList.add("pm-rv"); io.observe(c); }); }, 150); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(function () { clearTimeout(init.t); init.t = setTimeout(function () { clampCards(); pdfNote(); balance(); if (io) document.querySelectorAll(".olp-card:not(.pm-rv),.tile:not(.pm-rv)").forEach(function (c) { c.classList.add("pm-rv"); io.observe(c); }); }, 150); }).observe(document.body, { childList: true, subtree: true });
 })();
 
 /* real photos: licence-checked public-domain images from Wikimedia Commons */
