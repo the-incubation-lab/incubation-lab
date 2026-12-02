@@ -6,10 +6,20 @@
       "name_es": "Nuestro planeta vivo",
       "blurb": "Pre-IGCSE ecology and environmental science elective (British pathway). Concept, syllabus, student project and Discovery Labs for all four terms.",
       "blurb_es": "Optativa Pre-IGCSE de ecología y ciencias ambientales (itinerario británico). Concepto, programa, proyecto del estudiante y Laboratorios de descubrimiento para los cuatro trimestres.",
-      "keywords": ["Ecology", "Pre-IGCSE", "Zoom", "4 terms"],
-      "keywords_es": ["Ecología", "Pre-IGCSE", "Zoom", "4 trimestres"],
+      "keywords": [
+        "Ecology",
+        "Pre-IGCSE",
+        "Zoom",
+        "4 terms"
+      ],
+      "keywords_es": [
+        "Ecología",
+        "Pre-IGCSE",
+        "Zoom",
+        "4 trimestres"
+      ],
       "status": "live",
-      "image": "assets/olp-cover.svg",
+      "image": "assets/olp-cover.jpg",
       "url": "courses/our-living-planet/"
     }
   ]

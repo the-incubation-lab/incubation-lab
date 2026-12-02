@@ -23,7 +23,7 @@
     }, 22);
   }
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); if (el.matches("h1,h2")) typeIn(el); else el.classList.add("pm-in"); });
+    es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); if (el.matches("h1")) typeIn(el); else el.classList.add("pm-in"); });
   }, { threshold: .25 }) : null;
 
   function clampCards() {
@@ -59,7 +59,7 @@
   function init() {
     pdfNote(); clampCards(); mobileNav();
     if (io) {
-      document.querySelectorAll("h1,h2").forEach(function (h) { if (!h.closest(".sl-lab, .site-head")) io.observe(h); });
+      document.querySelectorAll("h1").forEach(function (h) { if (!h.closest(".sl-lab, .site-head")) io.observe(h); });
       document.querySelectorAll(".olp-card,.olp-proj,.olp-seq,.olp-stat,.tile,.olp-detail").forEach(function (c) { c.classList.add("pm-rv"); io.observe(c); });
     }
   }

@@ -22,5 +22,29 @@
   "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_in_the_desert.jpg",
   "licence": "Public domain",
   "author": "Dennis Schroeder - NREL Photographer"
+ },
+ "earth": {
+  "file": "The Blue Marble, AS17-148-22727.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg",
+  "licence": "Public domain",
+  "author": "Harrison Schmitt / Apollo 17"
+ },
+ "lab": {
+  "file": "Scientist looking thorugh microscope.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Scientist_looking_thorugh_microscope.jpg",
+  "licence": "Public domain",
+  "author": "Unknown photographer"
+ },
+ "students": {
+  "file": "Students search for stream insects in the Pigeon River (8026511329).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Students_search_for_stream_insects_in_the_Pigeon_River_(8026511329).jpg",
+  "licence": "Public domain",
+  "author": "U.S. Fish and Wildlife Service Southeast Region"
+ },
+ "valley": {
+  "file": "Oolah Valley (16089307144).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oolah_Valley_(16089307144).jpg",
+  "licence": "Public domain",
+  "author": "National Park Service, Alaska Region"
  }
 }
