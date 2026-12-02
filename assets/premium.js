@@ -85,7 +85,7 @@
     var p=location.pathname,rel=p.replace(base.replace(/^https?:\/\/[^/]+/,""),"");
     if(document.querySelector(".pm-photo,.pm-strip"))return;
     var hero=document.querySelector(".olp-hero"),after=document.querySelector(".pm-pdf")||hero;
-    if(rel===""||rel==="index.html"){var g=document.getElementById("grid");if(g)g.after(strip());return}
+    if(rel===""||rel==="index.html")return;
     var m=rel.match(/^courses\/our-living-planet\/(concept|syllabus|project|laboratory)\/(?:term-(\d))?/);
     if(rel==="courses/our-living-planet/"||rel==="courses/our-living-planet/index.html"){if(hero)hero.after(strip());return}
     if(!m||!after)return;
