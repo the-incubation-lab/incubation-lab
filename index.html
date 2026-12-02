@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Incubation Lab</title>
+<meta name="description" content="Courses and interactive resources in development.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%2323805F' stroke-width='4'/><ellipse cx='32' cy='36' rx='11' ry='14' fill='%23E3B230'/></svg>">
+<style>
+@font-face{font-family:"Public Sans";src:url(assets/fonts/public-sans-latin-3.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-latin-7.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--paper:#F3F4F2;--surface:#fff;--ink:#23282D;--ink-2:#48515A;--ink-3:#727B84;--line:#23282D1F;
+--accent:#23805F;--accent-wash:#23805F14;--signal:#946A00;--signal-wash:#946A001A;
+--mustard:#E3B230;--radius:12px;--shadow:0 4px 8px rgb(0 0 0/.06),0 20px 48px -16px rgb(0 0 0/.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.06rem/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Atkinson Hyperlegible","Public Sans",sans-serif;line-height:1.1;margin:0}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font:800 1.2rem "Atkinson Hyperlegible",sans-serif;text-decoration:none;color:inherit}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:linear-gradient(135deg,#17352C 0%,#23805F 60%,#3A8C8A 100%);color:#fff;padding:clamp(40px,8vw,96px) clamp(16px,4vw,40px);position:relative;overflow:hidden}
+.hero .in{max-width:74rem;margin:auto;position:relative;z-index:1}
+.badge{display:inline-block;background:var(--mustard);color:#2B3036;font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:18px 0 14px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#FFE08A,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:46rem;font-size:1.2rem;opacity:.95;margin:0}
+.egg{position:absolute;right:6%;bottom:-40px;width:clamp(160px,26vw,340px);opacity:.9;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.egg{animation:none}}
+main{max-width:74rem;margin:auto;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px)}
+main h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 2px rgb(0 0 0/.05);display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+a.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile h3{font-size:1.35rem}
+.tile p{margin:0;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{background:var(--accent-wash);color:var(--accent);font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:999px}
+.soon{background:var(--signal-wash);color:var(--signal);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.tile.is-soon{border-style:dashed}
+footer{padding:28px clamp(16px,4vw,40px);color:var(--ink-3);text-align:center;font-size:.92rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-lang="en">Skip to content</a>
+<a class="skip" href="#main" data-lang="es" hidden>Ir al contenido</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Incubation Lab">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#23805F" stroke-width="4"/><ellipse cx="32" cy="36" rx="11" ry="14" fill="#E3B230"/></svg>
+    Incubation Lab
+  </a>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-set="en" aria-pressed="true">EN</button>
+    <button type="button" data-set="es" aria-pressed="false">ES</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <span class="badge" data-lang="en">Courses in development</span><span class="badge" data-lang="es" hidden>Cursos en desarrollo</span>
+    <h1 data-lang="en">Ideas that are <span>hatching</span></h1>
+    <h1 data-lang="es" hidden>Ideas que están <span>naciendo</span></h1>
+    <p data-lang="en">A workspace for new courses and interactive resources, tested here before they join the full learning library.</p>
+    <p data-lang="es" hidden>Un espacio para nuevos cursos y recursos interactivos, que se prueban aquí antes de pasar a la biblioteca de aprendizaje completa.</p>
+  </div>
+  <svg class="egg" viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="g" cx="35%" cy="30%"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#E3B230"/></radialGradient></defs><ellipse cx="100" cy="130" rx="78" ry="100" fill="url(#g)"/><path d="M40 150l22-18 20 20 22-22 22 22 20-20 22 18" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity=".8"/></svg>
+</section>
+<main id="main">
+  <h2 data-lang="en">Courses</h2><h2 data-lang="es" hidden>Cursos</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  <span data-lang="en">Incubation Lab · work in progress · English / Español</span>
+  <span data-lang="es" hidden>Incubation Lab · en construcción · English / Español</span>
+</footer>
+<script>
+(function(){
+  var lang=localStorage.getItem("il-lang")||((navigator.language||"").slice(0,2)==="es"?"es":"en");
+  var data=null;
+  function apply(){
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-lang]").forEach(function(e){e.hidden=e.getAttribute("data-lang")!==lang});
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===lang)});
+    render();
+  }
+  function render(){
+    if(!data)return;
+    var g=document.getElementById("grid");g.textContent="";
+    data.courses.forEach(function(c){
+      var soon=c.status!=="live";
+      var el=document.createElement(soon?"div":"a");
+      el.className="tile"+(soon?" is-soon":"");
+      if(!soon)el.href=c.url;
+      var kw=(lang==="es"&&c.keywords_es)||c.keywords||[];
+      var h=document.createElement("h3");h.textContent=(lang==="es"&&c.name_es)||c.name;
+      var p=document.createElement("p");p.textContent=(lang==="es"&&c.blurb_es)||c.blurb;
+      var chips=document.createElement("div");chips.className="chips";
+      kw.forEach(function(k){var s=document.createElement("span");s.className="chip";s.textContent=k;chips.appendChild(s)});
+      if(soon){var b=document.createElement("span");b.className="soon";b.textContent=lang==="es"?"Próximamente":"Coming soon";el.appendChild(b)}
+      el.appendChild(h);el.appendChild(p);el.appendChild(chips);g.appendChild(el);
+    });
+  }
+  document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;lang=b.dataset.set;localStorage.setItem("il-lang",lang);apply()});
+  fetch("data/courses.json").then(function(r){return r.json()}).then(function(d){data=d;apply()}).catch(function(){apply()});
+  apply();
+})();
+</script>
+</body>
+</html>
