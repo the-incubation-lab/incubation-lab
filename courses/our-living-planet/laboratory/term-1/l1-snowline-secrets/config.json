@@ -1,0 +1,282 @@
+{
+  "activityId": "OLP-T1-L1",
+  "version": "1.0",
+  "title": "Snowline Secrets",
+  "subtitle": "A mountain meadow changes as the snow melts. Which plants gain growing time, and which lose their advantage?",
+  "course": "Our Living Planet: Ecology and Environmental Science",
+  "pathway": "British School Pathway (Pre-IGCSE elective)",
+  "module": "Term 1: Land - Tiny worlds and changing conditions",
+  "theme": "biology",
+  "ageBand": "lower-secondary",
+  "estimatedMinutes": 40,
+  "assessmentMode": "formative",
+
+  "learningFocus": {
+    "skills": ["Scientific enquiry", "Analytical skills", "Mathematical reasoning", "Critical thinking", "Communication"],
+    "summary": "Students run a controlled virtual investigation on an alpine meadow, changing one variable (snow-cover duration: 2, 4 or 6 months) and measuring end-of-season shoot height for three plant forms across three plots, nine runs and 27 measurements in all. They practise the full scientific method (observation, question, hypothesis, experiment, results, analysis, conclusion), plot means and raw points on a labelled graph, and learn the Term 1 Land ideas of habitats, biotic and abiotic factors and adaptation: why one environmental change does not benefit every organism equally. The model is a clearly labelled teaching model, so students also learn to separate synthetic model output from real field observation and to name what a model leaves out."
+  },
+
+  "orient": {
+    "objective": "Find out how the length of snow cover changes the growth of three different alpine plant types, and explain why one change does not help every plant equally.",
+    "courseLink": "Our Living Planet, Term 1 (Land), weeks 1-2: Tiny worlds and changing conditions. Next you will test the same idea at home in the hands-on practical H1, Two Tiny Worlds.",
+    "successCriteria": [
+      "Tell a physical environmental factor (snow-cover duration) apart from a biological response (plant height).",
+      "Run a fair test, changing snow duration only, and compare the response of three plant types using your own results.",
+      "Explain, using two real results, why shorter snow cover does not benefit every plant type equally."
+    ],
+    "mission": "High on a mountain, snow decides when the growing season starts. Your mission: change how long the snow lies, watch three plant forms respond, and find out who wins and who loses when the snow melts early.",
+    "steps": [
+      "Explore the meadow and notice details before you explain anything.",
+      "Choose the scientific question this lab answers.",
+      "Write your hypothesis before you open any research.",
+      "Run nine seasons: three snow durations, three plots each. Each run saves by itself.",
+      "Read your graph, explain the pattern, and apply it to a new situation.",
+      "Answer the Knowledge Check, then generate your Learning Evidence."
+    ],
+    "realLife": "Gardeners, farmers and mountain ecologists all ask this question: when conditions shift, who benefits? Snow, rain, frost and shade decide which plants thrive in your own park or garden too.",
+    "scientificObservation": "On a mountain meadow, snow lies for 2 months on one slope and for 6 months on another. When the snow melts, three plant forms (a low cushion, a tufted grass and a creeping mat) start growing, but they do not all finish the season at the same height.",
+    "scientificQuestion": "How does the length of snow cover affect the growth of three alpine plant types?"
+  },
+
+  "question": {
+    "type": "mc",
+    "prompt": "You watched snow melt off a mountain meadow while three plant forms grew. Which question is this investigation actually designed to answer?",
+    "hint": "Pick the one testable question this lab can answer by changing one thing and measuring another.",
+    "options": [
+      { "id": "a", "label": "Which mountain in the world keeps its snow cover for the longest part of each year?" },
+      { "id": "b", "label": "How does the length of snow cover change the end-of-season height of three plant types?" },
+      { "id": "c", "label": "How many plants of each kind can fit into one square metre of an open mountain meadow?" },
+      { "id": "d", "label": "Why do some mountain animals sleep through the cold months while others stay active?" }
+    ]
+  },
+
+  "predict": {
+    "type": "mc",
+    "prompt": "If snow lies for 6 months instead of 2, what do you predict will happen to end-of-season plant height?",
+    "hint": "Write your hypothesis before you test: If snow lasts longer, then I predict... because... Your first prediction is kept even if you change your mind later, and a wrong prediction still earns credit when it is testable.",
+    "options": [
+      { "id": "a", "label": "Every plant type will end up shorter, because snow only ever holds plants back" },
+      { "id": "b", "label": "Every plant type will end up taller, because snow always protects plants really well" },
+      { "id": "c", "label": "Plant types will differ: some will end up shorter while others stay similar or taller" },
+      { "id": "d", "label": "Nothing will change, because plants do not respond to how long snow stays on them" }
+    ],
+    "revisable": true
+  },
+
+  "investigate": {
+    "title": "The Snowline Meadow",
+    "lede": "Choose a snow duration and a plot, then run the season. Only snow-cover duration changes: soil, light in the exposed months, water, starting size and plant number stay the same. Complete all nine runs (2, 4 and 6 months, plots 1 to 3). Every number comes from a labelled teaching model, not from real field measurements."
+  },
+
+  "record": {
+    "intro": "Every season you run is saved here automatically: nine runs make 27 plant-height measurements. Keep unexpected results, and never change data to fit your hypothesis.",
+    "emptyText": "No runs yet. Go back to the meadow, pick a snow duration and a plot, and run the season.",
+    "columns": [
+      { "key": "snow", "label": "Snow", "unit": "months" },
+      { "key": "plot", "label": "Plot", "unit": "" },
+      { "key": "heightA", "label": "A", "unit": "cm" },
+      { "key": "heightB", "label": "B", "unit": "cm" },
+      { "key": "heightC", "label": "C", "unit": "cm" }
+    ]
+  },
+
+  "explain": {
+    "prompt": "Look at your graph and your Investigation Record. Explain what happened to the end-of-season height of each plant type as snow cover got longer. Quote at least two of your own results, give a scientific reason for the pattern, and say whether your hypothesis was supported.",
+    "lede": "Point at the evidence: use actual numbers (with units) from your own runs.",
+    "maxMarks": 3,
+    "minChars": 80,
+    "skillFocus": "Use evidence from your own investigation and explain your reasoning clearly."
+  },
+
+  "apply": {
+    "prompt": "Imagine the climate warms and a real mountain meadow's snow cover shrinks from 6 months to 2 months. Using what your model showed, explain which kinds of plant might gain and which might lose, and say what else you would need to measure before predicting a change in the real meadow.",
+    "lede": "Think about the whole community, not just one plant. A model shows a pattern; it does not prove what will happen outdoors.",
+    "maxMarks": 3,
+    "minChars": 80,
+    "skillFocus": "Apply what you found to a new situation and give clear, well-explained reasons."
+  },
+
+  "knowledgeCheck": [
+    {
+      "id": "kc1", "type": "mc", "marks": 1,
+      "prompt": "Using the model's results, which plant type reaches the greatest mean height when snow covers the meadow for only 2 months?",
+      "options": [
+        { "id": "a", "label": "Plant A, the low cushion form" },
+        { "id": "b", "label": "Plant B, the tufted grass form" },
+        { "id": "c", "label": "Plant C, the creeping mat form" },
+        { "id": "d", "label": "All three reach the same height" }
+      ],
+      "answer": "a",
+      "explain": "At 2 months of snow the means are A = 14 cm, B = 11 cm and C = 8 cm, so plant A gains the most from a long exposed season."
+    },
+    {
+      "id": "kc2", "type": "numeric", "marks": 1,
+      "prompt": "What is the mean end-of-season height of plant type C (in cm) when snow lasts 6 months? Use the mean of your three plots.",
+      "answer": 12, "tolerance": 0.5, "unit": "cm", "min": 0, "max": 30,
+      "explain": "Plant C does best under long snow: its three plots give a mean of 12 cm at 6 months, but only 8 cm at 2 months."
+    },
+    {
+      "id": "kc3", "type": "multi", "marks": 1,
+      "prompt": "Which of these are biological responses, rather than physical environmental factors? Select all that apply.",
+      "options": [
+        { "id": "a", "label": "The number of months the snow lies on the ground" },
+        { "id": "b", "label": "The end-of-season shoot height of a plant" },
+        { "id": "c", "label": "The amount of light reaching the exposed meadow" },
+        { "id": "d", "label": "The number of new leaves a plant produces" },
+        { "id": "e", "label": "The water available in the soil" }
+      ],
+      "answer": ["b", "d"],
+      "explain": "Snow duration, light and soil water are physical (abiotic) factors in the environment. Plant height and new leaves are things a living plant does in response to them."
+    },
+    {
+      "id": "kc4", "type": "mc", "marks": 1,
+      "prompt": "The model measured shoot height only. What is the most important limit on using it to predict what will happen in a real alpine community?",
+      "options": [
+        { "id": "a", "label": "Shoot height is not survival, reproduction or abundance, and real snow also changes frost and competition" },
+        { "id": "b", "label": "Three plots are too many for any model, so the results would be less reliable than one plot" },
+        { "id": "c", "label": "Taller plants always survive better, so height alone can never be a useful thing to measure" },
+        { "id": "d", "label": "Models only work when the plants are real species, so made-up plant types cannot be tested" }
+      ],
+      "answer": "a",
+      "explain": "A model answers one narrow question. Height is not survival or breeding success, and the model leaves out frost, moisture and competition, so it cannot predict a real community on its own."
+    }
+  ],
+
+  "rubric": {
+    "note": "You are graded out of the total marks, shown as a percentage.",
+    "criteria": [
+      { "key": "knowledge_accuracy", "label": "Knowledge & understanding", "descriptor": "Knowledge Check correct.", "max": 4, "auto": true },
+      { "key": "use_of_evidence", "label": "Use of evidence (Explain)", "max": 3, "studentHint": "Use evidence clearly from your own investigation to support your answer." },
+      { "key": "reasoning", "label": "Scientific reasoning (Apply)", "max": 3, "studentHint": "Explain the scientific reasoning behind your answer, applying it correctly to the situation asked about." },
+      { "key": "communication", "label": "Communication", "max": 2, "studentHint": "Write clearly, in full sentences, using correct scientific vocabulary." }
+    ]
+  },
+
+  "es": {
+    "title": "Secretos de la línea de nieve",
+    "subtitle": "Un prado de montaña cambia cuando la nieve se derrite. ¿Qué plantas ganan tiempo de crecimiento y cuáles pierden su ventaja?",
+    "course": "Nuestro planeta vivo: Ecología y Ciencias Ambientales",
+    "pathway": "Itinerario de la escuela británica (optativa Pre-IGCSE)",
+    "module": "Trimestre 1: Tierra - Mundos diminutos y condiciones cambiantes",
+    "learningFocus": {
+      "skills": ["Indagación científica", "Destrezas analíticas", "Razonamiento matemático", "Pensamiento crítico", "Comunicación"],
+      "summary": "Los estudiantes realizan una investigación virtual controlada en un prado alpino: cambian una sola variable (la duración de la nieve: 2, 4 o 6 meses) y miden la altura del brote al final de la temporada de tres formas de plantas en tres parcelas, nueve ejecuciones y 27 mediciones en total. Practican todo el método científico (observación, pregunta, hipótesis, experimento, resultados, análisis y conclusión), representan medias y puntos individuales en un gráfico rotulado, y aprenden las ideas del Trimestre 1 (Tierra): hábitats, factores bióticos y abióticos y adaptación, es decir, por qué un mismo cambio ambiental no beneficia por igual a todos los organismos. El modelo está claramente etiquetado como modelo didáctico, de modo que también aprenden a separar los datos sintéticos de las observaciones reales y a nombrar lo que un modelo deja fuera."
+    },
+    "orient": {
+      "objective": "Descubrir cómo afecta la duración de la nieve al crecimiento de tres tipos de plantas alpinas y explicar por qué un mismo cambio no ayuda a todas por igual.",
+      "courseLink": "Nuestro planeta vivo, Trimestre 1 (Tierra), semanas 1-2: Mundos diminutos y condiciones cambiantes. Después probarás la misma idea en casa en la práctica H1, Dos mundos diminutos.",
+      "successCriteria": [
+        "Distinguir un factor ambiental físico (duración de la nieve) de una respuesta biológica (altura de la planta).",
+        "Realizar una prueba justa, cambiando solo la duración de la nieve, y comparar la respuesta de tres tipos de plantas con tus propios resultados.",
+        "Explicar, con dos resultados reales, por qué una nieve más corta no beneficia por igual a todos los tipos de plantas."
+      ],
+      "mission": "En lo alto de una montaña, la nieve decide cuándo empieza la temporada de crecimiento. Tu misión: cambia cuánto tiempo permanece la nieve, observa cómo responden tres formas de plantas y descubre quién gana y quién pierde cuando la nieve se derrite pronto.",
+      "steps": [
+        "Explora el prado y fíjate en los detalles antes de explicar nada.",
+        "Elige la pregunta científica que responde este laboratorio.",
+        "Escribe tu hipótesis antes de abrir ninguna investigación.",
+        "Realiza nueve temporadas: tres duraciones de nieve, tres parcelas cada una. Cada ejecución se guarda sola.",
+        "Lee tu gráfico, explica el patrón y aplícalo a una situación nueva.",
+        "Responde la Comprobación de conocimientos y genera tu Evidencia de Aprendizaje."
+      ],
+      "realLife": "Jardineros, agricultores y ecólogos de montaña se hacen esta pregunta: cuando cambian las condiciones, ¿quién sale beneficiado? La nieve, la lluvia, las heladas y la sombra deciden también qué plantas prosperan en tu parque o jardín.",
+      "scientificObservation": "En un prado de montaña, la nieve permanece 2 meses en una ladera y 6 meses en otra. Cuando se derrite, tres formas de plantas (un cojín bajo, una hierba en macolla y una alfombra rastrera) empiezan a crecer, pero no todas terminan la temporada con la misma altura.",
+      "scientificQuestion": "¿Cómo afecta la duración de la nieve al crecimiento de tres tipos de plantas alpinas?"
+    },
+    "question": {
+      "prompt": "Viste cómo la nieve se derretía en un prado de montaña mientras crecían tres formas de plantas. ¿A qué pregunta responde realmente esta investigación?",
+      "hint": "Elige la pregunta comprobable que este laboratorio puede responder cambiando una cosa y midiendo otra.",
+      "options": [
+        { "id": "a", "label": "¿Qué montaña del mundo conserva su nieve durante la mayor parte de cada año?" },
+        { "id": "b", "label": "¿Cómo cambia la duración de la nieve la altura final de tres tipos de plantas?" },
+        { "id": "c", "label": "¿Cuántas plantas de cada tipo caben en un metro cuadrado de un prado de montaña?" },
+        { "id": "d", "label": "¿Por qué algunos animales de montaña duermen en los meses fríos y otros siguen activos?" }
+      ]
+    },
+    "predict": {
+      "prompt": "Si la nieve permanece 6 meses en lugar de 2, ¿qué predices que pasará con la altura final de las plantas?",
+      "hint": "Escribe tu hipótesis antes de probar: Si la nieve dura más, entonces predigo... porque... Tu primera predicción se conserva aunque cambies de opinión, y una predicción equivocada también cuenta si se puede comprobar.",
+      "options": [
+        { "id": "a", "label": "Todos los tipos de plantas quedarán más bajos, porque la nieve siempre las frena" },
+        { "id": "b", "label": "Todos los tipos de plantas quedarán más altos, porque la nieve siempre las protege bien" },
+        { "id": "c", "label": "Los tipos de plantas diferirán: unos quedarán más bajos y otros iguales o más altos" },
+        { "id": "d", "label": "No cambiará nada, porque las plantas no responden a cuánto tiempo dura la nieve" }
+      ]
+    },
+    "investigate": {
+      "title": "El prado de la línea de nieve",
+      "lede": "Elige una duración de nieve y una parcela, y ejecuta la temporada. Solo cambia la duración de la nieve: el suelo, la luz de los meses sin nieve, el agua, el tamaño inicial y el número de plantas se mantienen iguales. Completa las nueve ejecuciones (2, 4 y 6 meses, parcelas 1 a 3). Cada número viene de un modelo didáctico etiquetado, no de mediciones reales de campo."
+    },
+    "record": {
+      "intro": "Cada temporada que ejecutas se guarda aquí automáticamente: nueve ejecuciones dan 27 mediciones de altura. Conserva los resultados inesperados y nunca cambies datos para que encajen con tu hipótesis.",
+      "emptyText": "Todavía no hay ejecuciones. Vuelve al prado, elige una duración de nieve y una parcela, y ejecuta la temporada.",
+      "columns": [
+        { "key": "snow", "label": "Nieve", "unit": "meses" },
+        { "key": "plot", "label": "Parcela", "unit": "" },
+        { "key": "heightA", "label": "A", "unit": "cm" },
+        { "key": "heightB", "label": "B", "unit": "cm" },
+        { "key": "heightC", "label": "C", "unit": "cm" }
+      ]
+    },
+    "explain": {
+      "prompt": "Mira tu gráfico y tu Registro de investigación. Explica qué pasó con la altura final de cada tipo de planta cuando la nieve duraba más. Cita al menos dos de tus propios resultados, da una razón científica del patrón y di si tu hipótesis se confirmó.",
+      "lede": "Señala la evidencia: usa números reales (con unidades) de tus propias ejecuciones.",
+      "skillFocus": "Usa evidencia de tu propia investigación y explica tu razonamiento con claridad."
+    },
+    "apply": {
+      "prompt": "Imagina que el clima se calienta y la nieve de un prado de montaña real baja de 6 meses a 2 meses. Usando lo que mostró tu modelo, explica qué tipos de plantas podrían ganar y cuáles perder, y di qué más necesitarías medir antes de predecir un cambio en el prado real.",
+      "lede": "Piensa en toda la comunidad, no solo en una planta. Un modelo muestra un patrón; no demuestra lo que pasará al aire libre.",
+      "skillFocus": "Aplica lo que descubriste a una situación nueva y da razones claras y bien explicadas."
+    },
+    "knowledgeCheck": [
+      {
+        "id": "kc1",
+        "prompt": "Según los resultados del modelo, ¿qué tipo de planta alcanza la mayor altura media cuando la nieve cubre el prado solo 2 meses?",
+        "options": [
+          { "id": "a", "label": "La planta A, la forma de cojín bajo" },
+          { "id": "b", "label": "La planta B, la forma de hierba en macolla" },
+          { "id": "c", "label": "La planta C, la forma de alfombra rastrera" },
+          { "id": "d", "label": "Las tres alcanzan la misma altura" }
+        ],
+        "explain": "Con 2 meses de nieve las medias son A = 14 cm, B = 11 cm y C = 8 cm, así que la planta A es la que más gana con una temporada larga sin nieve."
+      },
+      {
+        "id": "kc2",
+        "prompt": "¿Cuál es la altura media final (en cm) de la planta tipo C cuando la nieve dura 6 meses? Usa la media de tus tres parcelas.",
+        "explain": "La planta C va mejor con nieve larga: sus tres parcelas dan una media de 12 cm a los 6 meses, pero solo 8 cm a los 2 meses."
+      },
+      {
+        "id": "kc3",
+        "prompt": "¿Cuáles de estos son respuestas biológicas, y no factores ambientales físicos? Selecciona todas las que correspondan.",
+        "options": [
+          { "id": "a", "label": "El número de meses que la nieve cubre el suelo" },
+          { "id": "b", "label": "La altura final del brote de una planta" },
+          { "id": "c", "label": "La cantidad de luz que llega al prado sin nieve" },
+          { "id": "d", "label": "El número de hojas nuevas que produce una planta" },
+          { "id": "e", "label": "El agua disponible en el suelo" }
+        ],
+        "explain": "La duración de la nieve, la luz y el agua del suelo son factores físicos (abióticos) del ambiente. La altura y las hojas nuevas son lo que hace un ser vivo en respuesta a ellos."
+      },
+      {
+        "id": "kc4",
+        "prompt": "El modelo midió solo la altura del brote. ¿Cuál es el límite más importante para usarlo y predecir lo que pasará en una comunidad alpina real?",
+        "options": [
+          { "id": "a", "label": "La altura no es supervivencia, reproducción ni abundancia, y la nieve real también cambia heladas y competencia" },
+          { "id": "b", "label": "Tres parcelas son demasiadas para cualquier modelo, así que los resultados serían menos fiables que con una" },
+          { "id": "c", "label": "Las plantas más altas siempre sobreviven mejor, así que la altura sola nunca puede ser útil de medir" },
+          { "id": "d", "label": "Los modelos solo funcionan con especies reales, así que no se pueden probar tipos de plantas inventados" }
+        ],
+        "explain": "Un modelo responde una pregunta limitada. La altura no es supervivencia ni éxito reproductivo, y el modelo deja fuera heladas, humedad y competencia, así que no predice por sí solo una comunidad real."
+      }
+    ],
+    "rubric": {
+      "note": "Tu nota son los puntos que obtienes del total, como porcentaje.",
+      "criteria": [
+        { "descriptor": "Comprobación de conocimientos correcta." },
+        { "studentHint": "Usa con claridad evidencia de tu propia investigación para respaldar tu respuesta." },
+        { "studentHint": "Explica el razonamiento científico detrás de tu respuesta, aplicándolo correctamente a la situación planteada." },
+        { "studentHint": "Escribe con claridad, en oraciones completas, usando vocabulario científico correcto." }
+      ]
+    }
+  }
+}

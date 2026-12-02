@@ -1,0 +1,93 @@
+{
+  "_README": "MARKER-ONLY. Fetched only when a teacher/marker PDF is generated. Never render on the student page. Keep activityId/version in sync with config.json.",
+  "activityId": "OLP-T1-L1",
+  "version": "1.0",
+
+  "explain": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Describes the pattern for the three plant types (A falls as snow lengthens, B is tallest at 4 months, C rises as snow lengthens) and quotes at least two of the student's own logged results with units.",
+        "accept": "Any two genuine values from the student's own Investigation Record that show a trend, e.g. A 14 cm at 2 months and 6 cm at 6 months (plot offsets of +/-1 cm are normal). Reference means or raw values.",
+        "insufficient": "A general claim such as 'they all changed' or 'it depends on the plant' with no figures quoted."
+      },
+      {
+        "marks": 1,
+        "criterion": "Gives a scientific reason: snow changes the length of the growing season (and the conditions plants experience), and different plant types respond differently, so one change does not help every type equally.",
+        "accept": "Longer exposed season gives more growing time; different adaptations or tolerances (for example A uses a long exposed season, C copes better with late melt). Scientifically equivalent wording is fine.",
+        "insufficient": "'Snow is cold' or 'plants do not like snow' with no link to growing time or differing responses."
+      },
+      {
+        "marks": 1,
+        "criterion": "States whether the evidence supports or contradicts the hypothesis made at the Hypothesis stage, using the evidence to justify the judgement.",
+        "accept": "Either 'supported' or 'not supported' is acceptable if it is consistent with the student's own prediction and data. An incorrect hypothesis still earns this mark when the judgement is honest.",
+        "insufficient": "Restating the hypothesis without judging it against results.",
+        "dependsOn": 0
+      }
+    ]
+  },
+
+  "apply": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Says that shortening snow cover (6 to 2 months) would not affect all plant types the same way, naming at least one type likely to gain (A) and one likely to lose or not benefit (C; B changes little).",
+        "accept": "Any correct pairing from the model: A gains, C loses, B about the same. Accept 'cushion-type gains, creeping-type loses'.",
+        "insufficient": "'All plants will grow better' or 'all plants will die' (the model supports neither)."
+      },
+      {
+        "marks": 1,
+        "criterion": "Links the difference to a mechanism: more exposed months means more growing time for some forms, while others rely on longer snow cover or are less affected, so responses differ.",
+        "accept": "Growing-season length, adaptation, differing tolerance to conditions. Do not require the word 'adaptation' if the meaning is clear.",
+        "dependsOn": 0
+      },
+      {
+        "marks": 1,
+        "criterion": "Names a sensible limit or extra measurement before predicting the real meadow: for example survival, seed production, abundance, frost exposure, soil moisture or competition (height is not survival).",
+        "accept": "Any one valid extra measurement or limitation of the height-only model.",
+        "insufficient": "'Do more tests' with no stated variable; or claiming the model proves extinction or survival."
+      }
+    ]
+  },
+
+  "rubric": {
+    "criteria": [
+      { "key": "knowledge_accuracy", "source": "Auto-marked from the Knowledge Check (auto_marked_score). The teacher does not mark this row." },
+      {
+        "key": "use_of_evidence",
+        "source": "= the Explain question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          { "marks": 0, "descriptor": "None of the three Explain points achieved: no pattern described with the student's own results, no scientific reason, no judgement against the hypothesis." },
+          { "marks": 1, "descriptor": "Any one of the three Explain points achieved." },
+          { "marks": 2, "descriptor": "Any two of the three Explain points achieved." },
+          { "marks": 3, "descriptor": "All three Explain points achieved: pattern with two quoted results, a growing-season reason, and a justified judgement on the hypothesis." }
+        ]
+      },
+      {
+        "key": "reasoning",
+        "source": "= the Apply question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          { "marks": 0, "descriptor": "None of the three Apply points achieved." },
+          { "marks": 1, "descriptor": "Any one of the three Apply points achieved." },
+          { "marks": 2, "descriptor": "Any two of the three Apply points achieved." },
+          { "marks": 3, "descriptor": "All three Apply points achieved: gainers and losers named, a mechanism, and a valid limit or extra measurement." }
+        ]
+      },
+      {
+        "key": "communication",
+        "source": "Assessed holistically across the Explain and Apply answers together, independent of and never overlapping the content marks above.",
+        "levels": [
+          { "marks": 0, "descriptor": "Too unclear or incomplete for the reasoning to be followed reliably." },
+          { "marks": 1, "descriptor": "Main meaning understandable, but organisation, precision or vocabulary cause problems." },
+          { "marks": 2, "descriptor": "Clear and logical, with appropriate scientific vocabulary (habitat, growing season, adaptation, abiotic factor), precise enough to follow easily. Minor spelling or grammar slips do not cost a mark unless they harm meaning." }
+        ]
+      }
+    ]
+  },
+
+  "reference": {
+    "modelNote": "Teaching model, synthetic data. Heights (cm) for snow duration S in months: A = 18 - 2S; B = 14 - 1.5 x |S - 4|; C = 12 - |S - 6|; plus plot offsets -1, 0, +1 cm for plots 1, 2, 3. Means: S=2 A14 B11 C8; S=4 A10 B14 C10; S=6 A6 B11 C12. Never convert this into a prediction of extinction."
+  },
+
+  "markingInstructions": "Mark ONLY the two constructed responses, using the point-by-point marking scheme for each (award each point independently unless it states a dependsOn, in which case award it only if the point it depends on was also awarded) and the rubric level descriptors, which restate the same points as bands. Each rubric row's 'source' states which question's marks it equals; never award a criterion's marks a second time. Check the student's quoted values against their own Investigation Record (plot offsets of +/-1 cm are normal) and the reference means above. Accept scientifically valid alternative wording. Do not penalise spelling unless meaning is unclear. Copy the auto-marked score as given. Return: total score, score by criterion, one strength, one correction, one next step. Keep feedback under 80 words."
+}

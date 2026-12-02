@@ -1,15 +1,15 @@
 {
   "courses": [
     {
-      "id": "pilot-course",
-      "name": "Pilot course (title to be confirmed)",
-      "name_es": "Curso piloto (título por confirmar)",
-      "blurb": "A course in development. Interactive resources will appear here as they are built.",
-      "blurb_es": "Un curso en desarrollo. Los recursos interactivos aparecerán aquí a medida que se construyan.",
-      "keywords": ["Pilot", "In development"],
-      "keywords_es": ["Piloto", "En desarrollo"],
-      "status": "coming-soon",
-      "url": "courses/pilot-course/"
+      "id": "our-living-planet",
+      "name": "Our Living Planet",
+      "name_es": "Nuestro planeta vivo",
+      "blurb": "Pre-IGCSE ecology and environmental science elective (British pathway). Concept, syllabus, student project and a live Discovery Lab.",
+      "blurb_es": "Optativa Pre-IGCSE de ecología y ciencias ambientales (itinerario británico). Concepto, programa, proyecto del estudiante y un Laboratorio de descubrimiento en vivo.",
+      "keywords": ["Ecology", "Pre-IGCSE", "Zoom", "4 terms"],
+      "keywords_es": ["Ecología", "Pre-IGCSE", "Zoom", "4 trimestres"],
+      "status": "live",
+      "url": "courses/our-living-planet/"
     }
   ]
 }
