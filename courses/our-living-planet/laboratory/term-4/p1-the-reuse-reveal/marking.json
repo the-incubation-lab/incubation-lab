@@ -1,0 +1,124 @@
+{
+  "_README": "MARKER-ONLY. Fetched only when a teacher/marker PDF is generated. Never render on the student page.",
+  "activityId": "OLP-T4-P1",
+  "version": "1.0",
+  "explain": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Describes the pattern (the reusable total starts higher at 10 uses: 22 vs 10; the totals are equal at 25 uses: 25 vs 25; the reusable total is lower at 50 uses: 30 vs 50) and quotes at least two of the student's own logged results with units.",
+        "accept": "Any two genuine values from the student's own Investigation Record showing the change of ordering, e.g. 22 vs 10 at 10 uses and 30 vs 50 at 50 uses.",
+        "insufficient": "'The reusable is better after a while' with no figures quoted."
+      },
+      {
+        "marks": 1,
+        "criterion": "Gives a scientific reason: the reusable container has a large one-off production cost (20 units) but adds only a small washing cost per use, whereas the disposable adds a full unit every use, so the reusable's total grows more slowly and eventually overtakes (the crossover).",
+        "accept": "Up-front cost spread over many uses, the reusable adds less per use, disposable keeps adding 1 per use, crossover where totals are equal. Equivalent wording is fine.",
+        "insufficient": "'Because reusable is greener' or 'because it lasts' with no link to production cost or per-use cost."
+      },
+      {
+        "marks": 1,
+        "criterion": "States whether the evidence supports or contradicts the hypothesis made at the Hypothesis stage, using the evidence to justify the judgement.",
+        "accept": "Either 'supported' or 'not supported' if consistent with the student's own prediction and data. An incorrect hypothesis still earns this mark when the judgement is honest.",
+        "insufficient": "Restating the hypothesis without judging it against results.",
+        "dependsOn": 0
+      }
+    ]
+  },
+  "apply": {
+    "markingScheme": [
+      {
+        "marks": 1,
+        "criterion": "Explains that a fair comparison needs the same service (the same number of servings or uses), so one purchase versus one use is incomplete because it ignores that the reusable container serves many times and the production cost is spread across uses.",
+        "accept": "Same number of servings, functional unit, production cost spread over many uses. Equivalent wording is fine.",
+        "insufficient": "'It is not fair' with no reference to servings or uses."
+      },
+      {
+        "marks": 1,
+        "criterion": "Names a sensible assumption that could change the recommendation, for example washing cost or washing method, how many times the container is really used, loss or breakage and replacement, or a recycling credit.",
+        "accept": "Any one valid assumption that the model holds fixed or omits, ideally stating the direction of the effect (e.g. higher washing cost moves the crossover to more uses).",
+        "insufficient": "'Other things' with no named variable."
+      },
+      {
+        "marks": 1,
+        "criterion": "Recognises the limit of one score: a real life-cycle assessment needs separate impacts (for example manufacturing, transport, water, end-of-life), and the model's invented units cannot be read as kg CO2, litres or money, or as a claim about every environmental impact.",
+        "accept": "Any one named separate impact or a clear statement that illustrative units are not real measurements.",
+        "insufficient": "Claiming the model proves reusable is always better or always worse."
+      }
+    ]
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "key": "knowledge_accuracy",
+        "source": "Auto-marked from the Knowledge Check (auto_marked_score). The teacher does not mark this row."
+      },
+      {
+        "key": "use_of_evidence",
+        "source": "= the Explain question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Explain points achieved: no pattern described with the student's own results, no production-cost versus per-use reason, no judgement against the hypothesis."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Explain points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Explain points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Explain points achieved: pattern with two quoted results, a production-cost and per-use reason, and a justified judgement on the hypothesis."
+          }
+        ]
+      },
+      {
+        "key": "reasoning",
+        "source": "= the Apply question's 3-point marking scheme above, one-to-one. Do not award these marks a second time here.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "None of the three Apply points achieved."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Any one of the three Apply points achieved."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Any two of the three Apply points achieved."
+          },
+          {
+            "marks": 3,
+            "descriptor": "All three Apply points achieved: fair same-service comparison explained, a valid assumption named, and the limit of one illustrative score recognised."
+          }
+        ]
+      },
+      {
+        "key": "communication",
+        "source": "Assessed holistically across the Explain and Apply answers together, independent of and never overlapping the content marks above.",
+        "levels": [
+          {
+            "marks": 0,
+            "descriptor": "Too unclear or incomplete for the reasoning to be followed reliably."
+          },
+          {
+            "marks": 1,
+            "descriptor": "Main meaning understandable, but organisation, precision or vocabulary cause problems."
+          },
+          {
+            "marks": 2,
+            "descriptor": "Clear and logical, with appropriate scientific vocabulary (life cycle, crossover, assumption, cumulative), precise enough to follow easily. Minor spelling or grammar slips do not cost a mark unless they harm meaning."
+          }
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "modelNote": "Teaching model, illustrative impact units (not kg CO2, litres or money). Disposable total = uses. Reusable total = 20 + washing cost x uses. Core washing cost 0.2; sensitivity 0.1 and 0.4. Crossover = 20 / (1 - w): 22.2, 25, 33.3 uses. Core results: 10 uses 10 vs 22; 25 uses 25 vs 25; 50 uses 50 vs 30. No recycling credit, breakage or transport."
+  },
+  "markingInstructions": "Mark ONLY the two constructed responses, using the point-by-point marking scheme for each (award each point independently unless it states a dependsOn, in which case award it only if the point it depends on was also awarded) and the rubric level descriptors, which restate the same points as bands. Each rubric row's 'source' states which question's marks it equals; never award a criterion's marks a second time. Check the student's quoted values against their own Investigation Record and the reference values above. Accept scientifically valid alternative wording. Do not penalise spelling unless meaning is unclear. Copy the auto-marked score as given. Return: total score, score by criterion, one strength, one correction, one next step. Keep feedback under 80 words."
+}
