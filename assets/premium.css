@@ -127,3 +127,7 @@ a.olp-tile:active{transform:translateY(3px);box-shadow:0 1px 0 #cfe0d8}
 .olp-media--soon::before{content:"";position:absolute;inset:0;background:rgba(235,238,236,.45);z-index:1}
 .olp-soonsign{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);background:#2B3036;color:#fff;font:800 clamp(1rem,2.2vw,1.45rem) var(--font-display,sans-serif);letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.3rem;border-radius:12px;border:3px solid #E3B230;box-shadow:0 8px 0 rgba(0,0,0,.25),0 18px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
 .olp-live{position:absolute;z-index:2;left:.6rem;top:.6rem;background:#23805f;color:#fff;font:800 .7rem var(--font-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;box-shadow:0 3px 0 #145a42}
+.olp-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.7rem}
+.olp-doc{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.olp-doc b{flex:1;font-size:.9rem}
+.olp-doc__alt{font-size:.78rem;opacity:.75;padding:.35rem .6rem;border:1px solid currentColor;border-radius:999px}
