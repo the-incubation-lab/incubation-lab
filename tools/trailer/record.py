@@ -29,7 +29,18 @@ def page(pg, url, dy, ms=5000, pre=0):
     if pre: pg.evaluate("y => scrollTo(0, y)", pre); pg.wait_for_timeout(600)
     pg.evaluate(SCROLL, [dy, ms]); pg.wait_for_timeout(800)
 
+FIND = """t => { const e = [...document.querySelectorAll('h1,h2,h3,b,strong')].find(x => x.textContent.trim().startsWith(t));
+  return e ? Math.max(0, e.getBoundingClientRect().top + scrollY - 110) : 0; }"""
+def page_at(pg, url, text, dy, ms):
+    pg.goto(url, wait_until="domcontentloaded"); pg.wait_for_timeout(2200)
+    pg.evaluate("() => document.querySelectorAll('.pm-rv').forEach(e => e.classList.add('pm-in'))")
+    y = pg.evaluate(FIND, text) if text else 0
+    pg.evaluate("y => scrollTo(0, y)", y); pg.wait_for_timeout(900)
+    pg.evaluate(SCROLL, [dy, ms]); pg.wait_for_timeout(800)
+
 SEGS = {
+ "concept2": lambda pg: page_at(pg, C + "concept/", None, 1100, 6500),
+ "project2": lambda pg: page_at(pg, C + "project/", "Learning through the scientific method", 1100, 6500),
  "home": lambda pg: page(pg, B, 500, 4000),
  "concept": lambda pg: page(pg, C + "concept/", 1400, 5500),
  "terms": lambda pg: page(pg, LAB, 1000, 5000),

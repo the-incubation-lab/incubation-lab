@@ -27,8 +27,9 @@ def shell(depth, title_en, title_es, body, crumbs, script="", engine_extra=""):
 <link rel="stylesheet" href="{root}engine/style.css?v=38">
 <link rel="stylesheet" href="{root}assets/olp.css?v=1">
 <link rel="stylesheet" href="{root}assets/premium.css?v=9">
+<link rel="stylesheet" href="{root}assets/cga.css?v=3">
 <script src="{root}assets/premium.js?v=8" defer></script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%2323805F' stroke-width='4'/><ellipse cx='32' cy='36' rx='11' ry='14' fill='%23E3B230'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23DD0426'/><text x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23fff'>CGA</text></svg>">
 <script>
 (function(){{try{{var p=JSON.parse(localStorage.getItem('dl-a11y-v1')||'{{}}');var r=document.documentElement;
 if(p.textSize)r.setAttribute('data-text-size',p.textSize);if(p.tint)r.setAttribute('data-tint',p.tint);if(p.dyslexia)r.setAttribute('data-dyslexia','on');
@@ -40,10 +41,7 @@ if(p.motion==='on')r.setAttribute('data-reduced-motion','on');else if(p.motion==
 <a class="skip-link" href="#main" data-lang="es" hidden>Ir al contenido</a>
 <header class="site-head">
   <div class="shell site-head__inner">
-    <a class="wordmark" href="{root}">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><ellipse cx="32" cy="36" rx="11" ry="14" fill="var(--signal)"/><circle cx="32" cy="32" r="2.5" fill="currentColor"/></svg>
-      <span class="wordmark__text">Incubation&nbsp;Lab</span><span class="by" style="font:700 .72rem var(--font-ui,sans-serif);opacity:.75;margin-left:.5rem;white-space:nowrap">by Diego Urrutia Guevara</span>
-    </a>
+    <a class="cga-head" href="{root}courses/our-living-planet/" aria-label="Crimson Global Academy - Our Living Planet"><img src="{root}assets/brand/cga-wordmark-red.png" alt="Crimson Global Academy"><span>Our Living Planet</span></a>
     {crumb_html}
   </div>
 </header>
@@ -98,7 +96,7 @@ def tile_icon_old(kind):
         "project": '<rect x="58" y="26" width="84" height="74" rx="8" fill="#fff"/><rect x="82" y="18" width="36" height="16" rx="6" fill="#C9453B"/><path d="M72 56h30M72 72h56M72 86h42" stroke="#C9453B" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="52" r="7" fill="#E3B230"/>',
         "lab": '<path d="M86 22h28v30l24 44a10 10 0 0 1-9 14H71a10 10 0 0 1-9-14l24-44z" fill="#fff"/><path d="M72 84h56l10 16a6 6 0 0 1-5 9H67a6 6 0 0 1-5-9z" fill="#3a8c8a"/><circle cx="96" cy="94" r="4" fill="#fff"/><circle cx="112" cy="88" r="3" fill="#fff"/>',
     }
-    cols = {"concept": ("#23805F", "#3a8c8a"), "syllabus": ("#2f6f8f", "#3a8c8a"), "project": ("#C9453B", "#E3B230"), "lab": ("#0f3d2e", "#23805F")}
+    cols = {"concept": ("#DD0426", "#000000"), "syllabus": ("#000000", "#DD0426"), "project": ("#DD0426", "#B0031E"), "lab": ("#000000", "#DD0426")}
     a, b = cols[kind]
     return f'<svg class="olp-tile__ic" viewBox="0 0 200 120" aria-hidden="true"><defs>{grad("g"+kind, a, b)}</defs><rect width="200" height="120" fill="url(#g{kind})"/>{glyphs[kind]}</svg>'
 
@@ -424,12 +422,12 @@ def hub():
     cards = "".join(f'<a class="olp-card olp-tile" href="{h}">{tile_icon(k)}<h3>{t}</h3><p>{d}</p><span class="olp-tile__go">{T("Open", "Abrir")} &rarr;</span></a>' for h, k, t, d in tiles)
     body = f"""
 <section class="olp-hero">
-  <span class="olp-badge">{T("Crimson Global Academy &middot; British pathway &middot; Pre-IGCSE elective", "Crimson Global Academy &middot; Itinerario británico &middot; Optativa Pre-IGCSE")}</span>
+  <span class="olp-badge">{T("Crimson Global Academy &middot; British pathway &middot; Elective", "Crimson Global Academy &middot; Itinerario británico &middot; Optativa")}</span>
   <h1>Our Living <em>Planet</em></h1>
   <p>{T("Ecology and Environmental Science. Understand life. Investigate change. Make informed choices.", "Ecología y Ciencias Ambientales. Comprende la vida. Investiga el cambio. Toma decisiones informadas.")}</p>
   <div class="olp-pills"><span class="olp-pill">Zoom</span><span class="olp-pill">{T("2 hours / week", "2 horas / semana")}</span><span class="olp-pill">{T("4 terms", "4 trimestres")}</span><span class="olp-pill">{T("Course proposal: discussion draft", "Propuesta de curso: borrador de debate")}</span></div>
 </section>
-<section class="olp-trailer"><h2 class="olp-h2">{T("Watch the trailer", "Mira el tráiler")}</h2><video data-lang="en" controls preload="none" playsinline poster="../../assets/trailer/poster.jpg?v=2" src="../../assets/trailer/trailer-en.mp4?v=6"></video><video data-lang="es" hidden controls preload="none" playsinline poster="../../assets/trailer/poster.jpg?v=2" src="../../assets/trailer/trailer-es.mp4?v=2"></video></section>
+<section class="olp-trailer"><h2 class="olp-h2">{T("Watch the trailer", "Mira el tráiler")}</h2><video data-lang="en" controls preload="none" playsinline poster="../../assets/trailer/poster.jpg?v=2" src="../../assets/trailer/trailer-en.mp4?v=7"></video><video data-lang="es" hidden controls preload="none" playsinline poster="../../assets/trailer/poster.jpg?v=2" src="../../assets/trailer/trailer-es.mp4?v=2"></video></section>
 <section><h2 class="olp-h2">{T("Explore the course", "Explora el curso")}</h2><p class="olp-sub">{T("Four doors into the same course. Start anywhere.", "Cuatro puertas al mismo curso. Empieza por donde quieras.")}</p><div class="olp-grid olp-grid--4">{cards}</div></section>
 """
     write("index.html", shell(2, "Our Living Planet", "Nuestro planeta vivo", body, [("../../", "&larr; All courses", "&larr; Todos los cursos")]))
@@ -547,7 +545,7 @@ io.observe(document.getElementById('olp-stats'));
 /* pillars accordion */
 document.querySelectorAll('.olp-x').forEach(b=>b.addEventListener('click',()=>{{const o=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',!o); b.nextElementSibling.hidden=o;}}));
 /* inquiry ring */
-const ring=document.getElementById('olp-ring'); const cols=['#3f8f4e','#2a8fb5','#E3B230','#C9453B'];
+const ring=document.getElementById('olp-ring'); const cols=['#DD0426','#000000','#B0031E','#5C5C5C'];
 ring.setAttribute('aria-label', ES?'Ciclo de indagación científica':'Scientific inquiry cycle');
 function ringDraw(sel){{
   let s='<circle cx="160" cy="160" r="62" fill="#fff" stroke="#23282d22"/><text x="160" y="156" text-anchor="middle" font-weight="800" font-size="15" fill="#23282d">'+(ES?'Indagación':'Scientific')+'</text><text x="160" y="176" text-anchor="middle" font-weight="800" font-size="15" fill="#23282d">'+(ES?'científica':'inquiry')+'</text>';
@@ -577,7 +575,7 @@ def syllabus():
         ("Evaluate models", "Evaluar modelos", "Evaluate assumptions, competing explanations and the limits of a model.", "Evaluar supuestos, explicaciones alternativas y los límites de un modelo."),
         ("Present a recommendation", "Presentar una recomendación", "Present a practical recommendation with original visual or spoken evidence.", "Presentar una recomendación práctica con evidencia visual u oral original.")]
     out_html = "".join(f'<div class="olp-card"><span class="olp-num">{i+1}</span><h3>{T(a, b)}</h3><button type="button" class="olp-x" aria-expanded="false">{T("Read the outcome", "Leer el resultado")}</button><div class="olp-xb" hidden>{T(c, d)}</div></div>' for i, (a, b, c, d) in enumerate(outcomes))
-    facts = [("Level", "Nivel", "Pre-IGCSE; starting knowledge is reviewed at the beginning of the course.", "Pre-IGCSE; los conocimientos de partida se revisan al comienzo del curso."),
+    facts = [("Level", "Nivel", "Starting knowledge is reviewed at the beginning of the course.", "Los conocimientos de partida se revisan al comienzo del curso."),
              ("Teaching", "Enseñanza", "2 allocated hours weekly across 4 terms; plan around 5-6 usable weeks per term, approximately 40-48 allocated hours annually.", "2 horas asignadas por semana durante 4 trimestres; planifica unas 5-6 semanas útiles por trimestre, aproximadamente 40-48 horas asignadas al año."),
              ("Homework", "Tareas", "3 Discovery Labs and 3 hands-on assignments per term; 12 of each annually.", "3 Laboratorios de descubrimiento y 3 tareas manuales por trimestre; 12 de cada tipo al año."),
              ("Communication", "Comunicación", "Original photographs, video, model demonstrations, graphs and voice; no essay-based homework.", "Fotografías originales, vídeo, demostraciones de modelos, gráficos y voz; sin tareas basadas en ensayos."),
@@ -587,7 +585,7 @@ def syllabus():
 <section class="olp-hero">
   <span class="olp-badge">{T("Course Layout and Syllabus", "Estructura y programa del curso")}</span>
   <h1>{T("A course students can", "Un curso que los estudiantes pueden")} <em>{T("investigate", "investigar")}</em></h1>
-  <p>{T("A pre-IGCSE ecology and environmental science elective over Zoom: practical investigations and evidence-based decisions.", "Optativa Pre-IGCSE de ecología y ciencias ambientales por Zoom: investigaciones prácticas y decisiones basadas en evidencia.")}</p>
+  <p>{T("An ecology and environmental science elective over Zoom: practical investigations and evidence-based decisions.", "Optativa de ecología y ciencias ambientales por Zoom: investigaciones prácticas y decisiones basadas en evidencia.")}</p>
   <div class="olp-btnrow" style="margin-top:1rem"><a class="btn btn--signal" href="../../../assets/pdf/course-layout-and-syllabus.pdf" download>{T("Click here to download the full PDF", "Haz clic aquí para descargar el PDF completo")}</a></div>
 </section>
 

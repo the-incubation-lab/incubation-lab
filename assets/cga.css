@@ -1,0 +1,77 @@
+/* CGA branding for Our Living Planet pages (CGA Slide Design Standard, CGA Branding Resources on Drive):
+   red #DD0426, off-white #F6F4ED, black, white; Mona Sans headlines, Geist body; official wordmark; no gradients. */
+@font-face{font-family:"Mona Sans";src:url(fonts/cga/MonaSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(fonts/cga/MonaSans-SemiBold.ttf) format("truetype");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/cga/Geist-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/cga/Geist-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Geist";src:url(fonts/cga/Geist-SemiBold.ttf) format("truetype");font-weight:600 900;font-display:swap}
+html[data-theme]{--cga-red:#DD0426;--cga-red-dk:#B0031E;--cga-off:#F6F4ED;
+ --paper:#F6F4ED;--surface:#FFFFFF;--surface-2:#EEEBE2;--ink:#000000;--ink-2:#2E2E2E;--ink-3:#5C5C5C;
+ --line:#0000001A;--line-strong:#00000033;--accent:#DD0426;--accent-hi:#B0031E;--accent-ink:#FFFFFF;--accent-wash:#DD042612;
+ --signal:#DD0426;--signal-wash:#DD042612;--sun:#DD0426;--g1:#000;--g2:#DD0426;
+ --font-display:"Mona Sans",ui-sans-serif,system-ui,sans-serif;--font-ui:"Geist",ui-sans-serif,system-ui,sans-serif;--font-data:"Geist",ui-sans-serif,system-ui,sans-serif}
+body{background:#F6F4ED!important;color:#000;font-family:"Geist",ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3,.olp-h2{font-family:"Mona Sans",ui-sans-serif,system-ui,sans-serif;font-weight:600;color:#000}
+/* header with the official wordmark */
+.site-head{background:#F6F4ED!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #0000001A}
+.cga-head{display:flex;align-items:center;gap:1rem;text-decoration:none;color:#000}
+.cga-head img{height:52px;width:auto;display:block}
+.cga-head span{font:600 .95rem "Mona Sans",sans-serif;border-left:1px solid #00000026;padding-left:1rem}
+/* hero: white card, black text, red accents, no gradients */
+.olp-hero{background:#FFFFFF!important;color:#000!important;border:1px solid #0000001A;box-shadow:0 1px 2px #0000000F,0 12px 30px -18px #00000040!important}
+.olp-hero::after{display:none!important}
+.olp-hero h1{color:#000!important}
+.olp-hero h1 em{background:none!important;-webkit-background-clip:initial;background-clip:initial;color:#DD0426!important}
+.olp-hero p{color:#2E2E2E!important}
+.olp-hero .pm-pdfnote{color:#5C5C5C}
+.olp-badge{background:none!important;color:#DD0426!important;padding:0!important;font-family:"Geist",sans-serif;font-weight:600}
+.olp-pill{background:#F6F4ED!important;border:1px solid #00000022!important;color:#000!important}
+/* buttons: red CTA with white text, plain white secondary */
+.btn,.btn--signal,.pm-pdf a{background:#DD0426!important;color:#fff!important;box-shadow:none!important;border:0!important;font-family:"Geist",sans-serif;font-weight:600}
+.btn:hover:not(:disabled){background:#B0031E!important;filter:none}
+.btn--ghost{background:#fff!important;color:#000!important;border:1px solid #00000033!important}
+.btn--ghost:hover:not(:disabled){background:#F6F4ED!important}
+.pm-more{background:#fff;color:#DD0426;border:1px solid #DD042655!important;box-shadow:none}
+.lang button{background:#fff;box-shadow:none;border:1px solid #00000022!important}
+.lang button[aria-pressed=true],.lang button.on{background:#DD0426;color:#fff;box-shadow:none}
+/* cards and tiles: white, neutral outline and shadow */
+.olp-card,.olp-stat,.olp-proj,.olp-detail,.olp-seq{border:1px solid #0000001A!important;box-shadow:0 1px 2px #0000000F,0 10px 26px -18px #00000040!important}
+a.olp-tile,a.tile{box-shadow:0 1px 2px #0000000F,0 10px 26px -18px #00000040!important}
+a.olp-tile:hover,a.tile:hover{box-shadow:0 2px 4px #00000014,0 18px 36px -18px #00000055!important}
+.olp-detail{border-left:6px solid #DD0426!important}
+.olp-tile__go{color:#DD0426}
+.olp-tag--live,.olp-live{background:#DD0426!important;color:#fff!important;box-shadow:none!important}
+.olp-tag--soon{background:#fff;color:#000;border:1px dashed #00000055}
+.olp-tag--lab,.olp-tag--hands{background:#F6F4ED;color:#000;border:1px solid #00000022}
+.olp-chip{background:#DD042612;color:#B0031E}
+.olp-stat b,.olp-big,.olp-seq__w{color:#DD0426!important}
+.olp-hot{background:#000!important;border-color:#fff}
+.olp-hot[aria-pressed=true]{background:#DD0426!important;color:#fff!important}
+.olp-tab[aria-selected=true],.olp-tab[aria-pressed=true]{background:#DD0426;border-color:#DD0426}
+.olp-proj__top{background:#fff!important;color:#000!important;border-bottom:3px solid #DD0426}
+.olp-proj__top h3{color:#000!important}.olp-proj__top small{color:#DD0426}
+.olp-note{background:#fff;border:1px solid #DD042655;color:#000}
+.olp-ribbon{background:#DD0426;color:#fff}
+.olp-num{background:#DD0426}
+/* progress and milestone lists */
+.olp-prog{border:1px solid #0000001A;box-shadow:none}
+.olp-prog__top{color:#000}
+.olp-prog__bar{background:#EEEBE2;box-shadow:none}
+.olp-prog__bar i,.olp-wt i{background:#DD0426!important;box-shadow:none}
+.olp-prog__bar u:nth-of-type(5){background:#000}
+.olp-mslist li{border-left-color:#DD0426;background:#fff}
+.olp-mslist li b,.olp-wtab__tot td{color:#000}
+.olp-mslist__final{border-left-color:#000!important;background:#fff!important}
+/* photos: solid caption band instead of gradients */
+.pm-photo,.pm-strip figure{box-shadow:0 10px 26px -18px #00000055!important}
+.pm-photo figcaption,.pm-strip figcaption{background:#000000B3!important;padding:.6rem 1rem}
+.olp-pp::after{display:none}
+.olp-soonsign{background:#fff;color:#DD0426;border:2px solid #DD0426;box-shadow:0 8px 20px -10px #00000066}
+.olp-media--soon::before{background:#F6F4EDB3}
+.pm-nav{background:#000!important}
+.pm-nav a{color:#fff;box-shadow:none}
+.pm-nav a[aria-current=page]{background:#DD0426;color:#fff}
+.site-foot{background:#F6F4ED;color:#5C5C5C}
+html::before,html::after,body::before,body::after{display:none!important;background:none!important;background-image:none!important}
+.a11y-panel__head{background:#DD0426!important}
+.eyebrow::before{background:#DD0426!important}.eyebrow{color:#000!important}

@@ -4,7 +4,7 @@
   "title": "Snowline Secrets",
   "subtitle": "A mountain meadow changes as the snow melts. Which plants gain growing time, and which lose their advantage?",
   "course": "Our Living Planet: Ecology and Environmental Science",
-  "pathway": "British School Pathway (Pre-IGCSE elective)",
+  "pathway": "British School Pathway (elective)",
   "module": "Term 1: Land - Tiny worlds and changing conditions",
   "theme": "biology",
   "ageBand": "lower-secondary",
@@ -156,7 +156,7 @@
     "title": "Secretos de la línea de nieve",
     "subtitle": "Un prado de montaña cambia cuando la nieve se derrite. ¿Qué plantas ganan tiempo de crecimiento y cuáles pierden su ventaja?",
     "course": "Nuestro planeta vivo: Ecología y Ciencias Ambientales",
-    "pathway": "Itinerario de la escuela británica (optativa Pre-IGCSE)",
+    "pathway": "Itinerario de la escuela británica (optativa)",
     "module": "Trimestre 1: Tierra - Mundos diminutos y condiciones cambiantes",
     "learningFocus": {
       "skills": ["Indagación científica", "Destrezas analíticas", "Razonamiento matemático", "Pensamiento crítico", "Comunicación"],

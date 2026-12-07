@@ -16,8 +16,8 @@ sub("Understand life. Investigate change. Make informed choices. A journey",
     "Understand life. Investigate change. Make informed choices.",
     "Comprende la vida. Investiga el cambio. Toma decisiones informadas.")
 sub("Our Living Planet is a pre-IGCSE ecology",
-    "A pre-IGCSE ecology and environmental science elective over Zoom: practical investigations and evidence-based decisions.",
-    "Optativa Pre-IGCSE de ecología y ciencias ambientales por Zoom: investigaciones prácticas y decisiones basadas en evidencia.")
+    "An ecology and environmental science elective over Zoom: practical investigations and evidence-based decisions.",
+    "Optativa de ecología y ciencias ambientales por Zoom: investigaciones prácticas y decisiones basadas en evidencia.")
 sub("From 7 June 2027, ordinary live group delivery",
     "From 7 June 2027: recorded guidance, milestones and 15-minute one-to-one Zoom tutorials replace live group lessons.",
     "Desde el 7 de junio de 2027: guía grabada, hitos y tutorías individuales de 15 minutos por Zoom sustituyen a las clases grupales en directo.")

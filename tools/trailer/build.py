@@ -25,7 +25,7 @@ XF = 0.35  # transition length
 # key, kicker, headline, voice line, min seconds, source video
 SEG = [
  ("hook", "A NEW COURSE", "OUR LIVING PLANET", "What shapes the life around you? How are forests, rivers, oceans and your choices connected?", 6.0),
- ("concept", "CRIMSON GLOBAL ACADEMY", "SCIENCE, CONNECTED", "Our Living Planet brings together biology, geography, climate and environmental science.", 0),
+ ("concept", "THE COURSE", "SCIENCE, CONNECTED", "Our Living Planet brings together biology, geography, climate and environmental science.", 0),
  ("l1", "DISCOVERY LAB · LAND", "VIRTUAL LABS", "Through virtual Discovery Labs", 2.6),
  ("f1", "HANDS-ON", "FIELD INVESTIGATIONS", "and hands-on investigations,", 2.6),
  ("o1", "DISCOVERY LAB · OCEAN", "MARINE LIFE", "you'll explore extraordinary organisms", 2.6),
@@ -215,6 +215,8 @@ def endcard(L, out):
 STOCK = "C:/Users/dugue/AppData/Local/Temp/claude/s/284935320743/scratchpad/stock"
 LABS = ("l1", "o1", "f1", "p1")
 def srcinfo(k):
+    if k == "concept": f = f"{W}/r_concept2.webm"; return (f, 2.8, dur(f) - 3.6)  # course page: hero, four realms, term card
+    if k == "project": f = f"{W}/r_project2.webm"; return (f, 4.2, dur(f) - 5.0)  # project page: scientific method tiles, five milestones
     f = f"{W}/r_{k}.webm"; d = dur(f)
     return (f, d - 8.5, 8.0) if k in LABS else (f, 2.4, d - 2.8)
 vids, lens = [], []
@@ -235,8 +237,6 @@ for k, kick, head, _, mn in SEG:
              "-map", "[v]"] + ENC + [out])
     elif k == "pdf":
         overlay(kick, head, f"{W}/o_{k}.png"); pdf_scroll(L, out, f"{W}/o_{k}.png")
-    elif k in ("concept", "project"):
-        overlay(kick, head, f"{W}/o_{k}.png"); showcase(L, out, f"{W}/o_{k}.png", concept_cards() if k == "concept" else project_cards())
     elif k == "end":
         endcard(L, out)
     else:
