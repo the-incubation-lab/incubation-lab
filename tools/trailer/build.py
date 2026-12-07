@@ -1,4 +1,4 @@
-﻿"""Premium trailer builder (v3).
+"""Premium trailer builder (v3).
 usage: python build2.py <workdir> <lang> <out.mp4>
 workdir: raw.webm, marks.txt (from sync-markers.py), guide.pdf (from the recorder)."""
 import sys, os, subprocess, asyncio, wave, math
@@ -24,7 +24,7 @@ SEG = [
  ("f1", "TERM 2 · FRESHWATER", "FRESHWATER", "and hands-on investigations,", 2.6),
  ("o1", "TERM 3 · OCEAN", "MARINE", "you'll explore extraordinary organisms", 2.6),
  ("p1", "TERM 4 · PLANET + PEOPLE", "HUMAN & SOCIETY", "and changing environments,", 2.6),
- ("project", "PROJECTS", "ONE PROJECT EACH TERM", "and follow your curiosity through one project each term.", 0),
+ ("project", "PROJECTS", "ONE SCIENTIFIC PROJECT", "and follow your curiosity through one project, completed using the scientific method.", 0),
  ("end", "", "", "Our Living Planet. Connect ideas. Think scientifically. See your world differently.", 0),
 ]
 print("chars", sum(len(x[3]) for x in SEG))
@@ -183,7 +183,9 @@ for k, kick, head, _, mn in SEG:
         endcard(L, out)
     else:
         overlay(kick, head, f"{W}/o_{k}.png", key=k)
-        f, st, win = srcinfo(k)
+        STK = {"f1": ("binoc2.mp4", 0.3), "p1": ("plant.mp4", 10)}  # Pexels clips (free licence)
+        if k in STK: f, st, win = f"{STOCK}/{STK[k][0]}", STK[k][1], L
+        else: f, st, win = srcinfo(k)
         speed = max(1.0, win / L)
         clip(f, st, L, out, speed=speed, ov=f"{W}/o_{k}.png")
         print(k, "speed", round(speed, 2))
