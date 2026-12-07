@@ -1,4 +1,4 @@
-"""Premium trailer builder (v3).
+﻿"""Premium trailer builder (v3).
 usage: python build2.py <workdir> <lang> <out.mp4>
 workdir: raw.webm, marks.txt (from sync-markers.py), guide.pdf (from the recorder)."""
 import sys, os, subprocess, asyncio, wave, math
@@ -18,15 +18,15 @@ XF = 0.35  # transition length
 
 # key, kicker, headline, voice line, min seconds, source video
 SEG = [
- ("hook", "INCUBATION LAB", "OUR LIVING PLANET", "¿Y si la ecología fuera trabajo de campo?" if ES else "What if ecology felt like fieldwork?", 3.2),
+ ("hook", "CRIMSON GLOBAL ACADEMY", "OUR LIVING PLANET", "¿Y si la ecología fuera trabajo de campo?" if ES else "What if ecology felt like fieldwork?", 3.2),
  ("concept", "EL CURSO" if ES else "THE COURSE", "ECOLOGÍA PRE-IGCSE" if ES else "PRE-IGCSE ECOLOGY", "Our Living Planet: ecología Pre-IGCSE en cuatro trimestres:" if ES else "Our Living Planet: pre-IGCSE ecology across four terms:", 0),
- ("terms", "4 TRIMESTRES" if ES else "4 TERMS", "TIERRA · AGUA · OCÉANO" if ES else "LAND · WATER · OCEAN", "tierra, agua dulce, océano, planeta y personas." if ES else "land, freshwater, ocean, people and planet.", 0),
- ("l1", "DISCOVERY LABS", "LABORATORIOS 3D" if ES else "3D VIRTUAL LABS", "Cada trimestre abre un laboratorio 3D," if ES else "Each term opens with a 3D lab,", 3.0),
- ("o1", "OBSERVA Y PRUEBA" if ES else "OBSERVE & TEST", "EVIDENCIA REAL" if ES else "REAL EVIDENCE", "donde los alumnos prueban ideas y reúnen evidencia," if ES else "where students test ideas and gather evidence,", 0),
- ("f1", "INVESTIGA" if ES else "INVESTIGATE", "DE PRADOS A RÍOS" if ES else "MEADOWS TO RIVERS", "de prados nevados a ríos y charcas." if ES else "from snowy meadows to rivers and rockpools.", 0),
+ ("l1", "TRIMESTRE 1 · TIERRA" if ES else "TERM 1 · LAND", "TERRESTRE" if ES else "TERRESTRIAL", "en tierra, un laboratorio 3D sobre la nieve," if ES else "on land, a 3D lab on melting snow,", 2.8),
+ ("f1", "TRIMESTRE 2 · AGUA DULCE" if ES else "TERM 2 · FRESHWATER", "AGUA DULCE" if ES else "FRESHWATER", "en agua dulce, una tormenta en una cuenca," if ES else "in freshwater, a storm in a catchment,", 2.8),
+ ("o1", "TRIMESTRE 3 · OCÉANO" if ES else "TERM 3 · OCEAN", "MARINO" if ES else "MARINE", "en el océano, sobrevivir en una charca," if ES else "in the ocean, rockpool survival,", 2.8),
+ ("p1", "TRIMESTRE 4 · PLANETA Y PERSONAS" if ES else "TERM 4 · PLANET + PEOPLE", "SOCIEDAD" if ES else "HUMAN & SOCIETY", "y con las personas, el coste real de reutilizar." if ES else "and for people, the real cost of reuse.", 2.8),
  ("project", "PROYECTO" if ES else "PROJECT", "CINCO HITOS" if ES else "FIVE MILESTONES", "Luego, su propio proyecto en cinco hitos," if ES else "Then their own project, in five milestones,", 0),
- ("pdf", "DOCUMENTOS" if ES else "DOCUMENTS", "GUÍAS Y RÚBRICAS" if ES else "GUIDES & RUBRICS", "con guías y rúbricas para el colegio." if ES else "with guides and rubrics for school.", 4.5),
- ("end", "", "", "Our Living Planet.", 2.0),
+ ("pdf", "RECURSOS CGA" if ES else "CGA RESOURCES", "GUÍAS Y RÚBRICAS" if ES else "GUIDES & RUBRICS", "con guías y rúbricas con la marca CGA." if ES else "with CGA-branded guides and rubrics.", 4.5),
+ ("end", "", "", "Próximamente." if ES else "Coming soon.", 2.4),
 ]
 print("chars", sum(len(x[3]) for x in SEG))
 if "--count" in sys.argv: sys.exit()
@@ -46,7 +46,23 @@ else:
             await edge_tts.Communicate(line, VOICE, rate="+6%").save(f"{W}/v_{k}.mp3")
     asyncio.run(tts())
 
-def overlay(kicker, head, path, big=False):
+BRANDED = "C:/Users/dugue/Documents/Claude/incubating-lab/assets/"
+DOCS = {"concept": "pdf/course-layout-and-syllabus.pdf", "l1": "pdf/l1-snowline-secrets.pdf", "f1": "pdf/f1-catchment-in-a-cloudburst.pdf",
+        "o1": "pdf/o1-rockpool-survival.pdf", "p1": "pdf/p1-the-reuse-reveal.pdf", "project": "pdf/milestone-1-question-and-curiosity.pdf",
+        "hook": "trailer/olp-branded.png"}
+def docimg(k, w=250):
+    f = BRANDED + DOCS[k]
+    if f.endswith(".pdf"):
+        pg = pymupdf.open(f)[0]; z = w / pg.rect.width; pix = pg.get_pixmap(matrix=pymupdf.Matrix(z, z))
+        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    else:
+        im = Image.open(f).convert("RGB"); im = im.resize((w, int(im.height * w / im.width)))
+    card = Image.new("RGBA", (im.width + 60, im.height + 60), (0, 0, 0, 0))
+    sh = Image.new("RGBA", card.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([30, 36, im.width + 30, im.height + 36], fill=(0, 0, 0, 150))
+    card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12))); card.paste(im, (30, 30))
+    return card.rotate(-4, expand=True, resample=Image.BICUBIC)
+
+def overlay(kicker, head, path, big=False, key=None):
     im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     sh = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
     d.rectangle([0, 500, 1280, 720], fill=(0, 0, 0, 170)); sh = sh.filter(ImageFilter.GaussianBlur(45))
@@ -59,6 +75,9 @@ def overlay(kicker, head, path, big=False):
     d.rectangle([56, y0 + 56, 62, y0 + 56 + (104 if big else 72)], fill=GOLD + (255,))
     d.text((80, y0 + 52), head, font=fh, fill=(0, 0, 0, 150))
     d.text((76, y0 + 48), head, font=fh, fill=(255, 255, 255))
+    if key in DOCS:
+        dc = docimg(key, 230 if not big else 260)
+        im.alpha_composite(dc, (1280 - dc.width - 30, 24))
     im.save(path)
 
 def clip(src, st, L, out, speed=1.0, ov=None, punch=False):
@@ -114,41 +133,30 @@ def pdf_scroll(L, out, ov):
     proc.stdin.close(); proc.wait()
 
 def endcard(L, out):
-    px = np.zeros((720, 1280, 3), np.uint8)
-    yy = np.linspace(0, 1, 720)[:, None]; xx = np.linspace(0, 1, 1280)[None, :]
-    px[..., 0] = 14 + 30 * xx + 10 * yy; px[..., 1] = 18 + 14 * yy; px[..., 2] = 40 + 50 * (1 - yy) * xx
-    base = Image.fromarray(px)
-    f1 = ImageFont.truetype(FX, 52); f2 = ImageFont.truetype(FX, 104); f3 = ImageFont.truetype(FR, 28); f4 = ImageFont.truetype(FB, 40)
-    d0 = ImageDraw.Draw(base)
-    words, lines, cur = TITLE.split(), [], ""
-    for w in words:
-        tt = (cur + " " + w).strip()
-        if d0.textlength(tt, font=f1) > 1100: lines.append(cur); cur = w
-        else: cur = tt
-    lines.append(cur)
+    RED = (215, 25, 32); INK = (22, 27, 34)
+    base = Image.new("RGB", (1280, 720), (246, 242, 235))
+    doc = docimg("hook", 330)
+    fk = ImageFont.truetype(FB, 26); ft = ImageFont.truetype(FX, 70); fc = ImageFont.truetype(FX, 74 if ES else 92); fs = ImageFont.truetype(FR, 32)
     n = int(L * FPS)
     proc = subprocess.Popen(["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", str(FPS), "-i", "-"] + ENC + [out],
                             stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    def mix(c, e): return tuple(int(246 + (v - 246) * e) for v in c)
     for i in range(n):
         t = i / FPS
-        fr = base.copy(); d = ImageDraw.Draw(fr)
-        r = 240 + 30 * math.sin(t * 2.2)
-        glow = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
-        g.ellipse([1000 - r, 170 - r, 1000 + r, 170 + r], fill=(242, 140, 36, 70)); glow = glow.filter(ImageFilter.GaussianBlur(60))
-        fr = Image.alpha_composite(fr.convert("RGBA"), glow).convert("RGB"); d = ImageDraw.Draw(fr)
-        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.3))) ** 3
-        bar = int(90 * ease(0.0)); d.rectangle([80, 190, 80 + bar, 198], fill=GOLD)
-        y = 222
-        for j, l in enumerate(lines):
-            e = ease(0.04 * j); d.text((80 - int(60 * (1 - e)), y), l, font=f1, fill=tuple(int(255 * e) for _ in range(3))); y += 64
-        e = ease(0.12); d.text((80 - int(80 * (1 - e)), y + 6), "Incubation Lab", font=f2, fill=tuple(int(c * e) for c in GOLD))
-        e = ease(0.25); d.text((84, y + 128), ("por " if ES else "by ") + "Diego Urrutia Guevara", font=f4, fill=tuple(int(255 * e) for _ in range(3)))
-        e = ease(0.35); d.text((84, y + 178), "English · Español   |   the-incubation-lab.github.io/incubation-lab", font=f3, fill=tuple(int(c * e) for c in (200, 205, 220)))
-        proc.stdin.write(fr.tobytes())
+        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.35))) ** 3
+        fr = base.copy().convert("RGBA")
+        e = ease(0.05); fr.alpha_composite(doc, (1280 - doc.width - 40 + int(300 * (1 - e)), 360 - doc.height // 2))
+        d = ImageDraw.Draw(fr)
+        e = ease(0.0); d.text((80 - int(50 * (1 - e)), 170), "CRIMSON GLOBAL ACADEMY", font=fk, fill=mix(RED, e))
+        d.rectangle([80, 214, 80 + int(120 * e), 219], fill=mix(RED, e))
+        e = ease(0.1); d.text((80 - int(60 * (1 - e)), 240), "Our Living Planet", font=ft, fill=mix(INK, e))
+        e = ease(0.25); d.text((78 - int(70 * (1 - e)), 330), "PRÓXIMAMENTE" if ES else "COMING SOON", font=fc, fill=mix(RED, e))
+        e = ease(0.4); d.text((82, 450), "Recursos con la marca CGA" if ES else "CGA-branded course resources", font=fs, fill=mix(INK, e))
+        proc.stdin.write(fr.convert("RGB").tobytes())
     proc.stdin.close(); proc.wait()
 
 # ---- build segments (video only) ----
-LABS = ("l1", "o1", "f1")
+LABS = ("l1", "o1", "f1", "p1")
 def srcinfo(k):
     f = f"{W}/r_{k}.webm"; d = dur(f)
     return (f, d - 8.5, 8.0) if k in LABS else (f, 2.4, d - 2.8)
@@ -165,7 +173,7 @@ for k, kick, head, _, mn in SEG:
         with open(f"{W}/hl.txt", "w") as fh:
             for c in cuts: fh.write("file '" + c + "'" + chr(10))
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/hl.txt", "-c", "copy", f"{W}/hook_raw.mp4"])
-        overlay(kick, head, f"{W}/o_{k}.png", big=True)
+        overlay(kick, head, f"{W}/o_{k}.png", big=True, key=k)
         run(["ffmpeg", "-y", "-i", f"{W}/hook_raw.mp4", "-loop", "1", "-i", f"{W}/o_{k}.png", "-filter_complex",
              f"[1:v]format=rgba,fade=t=in:st=0.1:d=0.3:alpha=1[o];[0:v][o]overlay=x='-260*pow(max(0\\,1-(t-0.1)/0.5)\\,3)':y=0,trim=duration={L},fade=t=in:d=0.3[v]",
              "-map", "[v]"] + ENC + [out])
@@ -174,7 +182,7 @@ for k, kick, head, _, mn in SEG:
     elif k == "end":
         endcard(L, out)
     else:
-        overlay(kick, head, f"{W}/o_{k}.png")
+        overlay(kick, head, f"{W}/o_{k}.png", key=k)
         f, st, win = srcinfo(k)
         speed = max(1.0, win / L)
         clip(f, st, L, out, speed=speed, ov=f"{W}/o_{k}.png")

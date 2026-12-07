@@ -36,6 +36,7 @@ SEGS = {
  "l1": lambda pg: lab(pg, LAB + "term-1/l1-snowline-secrets/activity.html"),
  "o1": lambda pg: lab(pg, LAB + "term-3/o1-rockpool-survival/activity.html"),
  "f1": lambda pg: lab(pg, LAB + "term-2/f1-catchment-in-a-cloudburst/activity.html"),
+ "p1": lambda pg: lab(pg, LAB + "term-4/p1-the-reuse-reveal/activity.html"),
  "project": lambda pg: page(pg, C + "project/", 1800, 6000),
 }
 only = sys.argv[3:] or list(SEGS)
