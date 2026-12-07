@@ -12,7 +12,12 @@ FB = "C:/Windows/Fonts/segoeuib.ttf"; FR = "C:/Windows/Fonts/segoeui.ttf"; FX = 
 if not os.path.exists(FX): FX = FB
 VOICE = "es-ES-AlvaroNeural" if ES else "en-GB-RyanNeural"
 TITLE = "Our Living Planet"
-CRED = (221, 4, 38); CINK = (21, 27, 35); CCREAM = (246, 244, 237)  # CGA palette, sampled from the branded PDFs
+# CGA Slide Design Standard (Drive, CGA Branding Resources): red #DD0426, off-white #F6F4ED, black, white; Mona Sans headlines, Geist body; official wordmark only; no gradients
+CRED = (221, 4, 38); CINK = (0, 0, 0); CCREAM = (246, 244, 237)
+BR = os.path.dirname(os.path.abspath(__file__)) + "/brand/"
+FMONA = BR + "MonaSans-SemiBold.ttf"; FGEI = BR + "Geist-Regular.ttf"; FGEIS = BR + "Geist-SemiBold.ttf"
+MARK = Image.open(BR + "cga-wordmark-red.png").convert("RGBA").crop(Image.open(BR + "cga-wordmark-red.png").getbbox())
+def mark(w): return MARK.resize((w, int(MARK.height * w / MARK.width)), Image.LANCZOS)
 GOLD = CRED
 FPS = 30
 XF = 0.35  # transition length
@@ -64,21 +69,17 @@ def docimg(k, w=250):
     return card.rotate(-4, expand=True, resample=Image.BICUBIC)
 
 def overlay(kicker, head, path, big=False, key=None):
+    """CGA lower-third: white rounded card, red section label (Geist SemiBold), black headline (Mona Sans SemiBold). No gradients."""
     im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
-    sh = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
-    d.rectangle([0, 500, 1280, 720], fill=(0, 0, 0, 170)); sh = sh.filter(ImageFilter.GaussianBlur(45))
-    im.alpha_composite(sh); d = ImageDraw.Draw(im)
-    fk = ImageFont.truetype(FB, 24); fh = ImageFont.truetype(FX, 96 if big else 66)
-    tw = d.textlength(kicker, font=fk)
-    y0 = 520 if big else 560
-    d.rounded_rectangle([56, y0, 56 + tw + 36, y0 + 40], radius=20, fill=GOLD + (255,))
-    d.text((74, y0 + 5), kicker, font=fk, fill=(255, 255, 255))
-    d.rectangle([56, y0 + 56, 62, y0 + 56 + (104 if big else 72)], fill=GOLD + (255,))
-    d.text((80, y0 + 52), head, font=fh, fill=(0, 0, 0, 150))
-    d.text((76, y0 + 48), head, font=fh, fill=(255, 255, 255))
-    if key in DOCS:
-        dc = docimg(key, 230 if not big else 260)
-        im.alpha_composite(dc, (1280 - dc.width - 30, 24))
+    fk = ImageFont.truetype(FGEIS, 22); fh = ImageFont.truetype(FMONA, 64 if big else 50)
+    d = ImageDraw.Draw(im)
+    tw = max(d.textlength(kicker, font=fk), d.textlength(head, font=fh))
+    ch = 150 if big else 128; x0, y1 = 48, 672; y0 = y1 - ch; x1 = x0 + int(tw) + 72
+    sh = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 6, x1, y1 + 6], 18, fill=(0, 0, 0, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x0, y0, x1, y1], 18, fill=(255, 255, 255, 255))
+    d.text((x0 + 36, y0 + 24), kicker, font=fk, fill=CRED + (255,))
+    d.text((x0 + 34, y0 + (52 if big else 50)), head, font=fh, fill=CINK + (255,))
     im.save(path)
 
 def clip(src, st, L, out, speed=1.0, ov=None, punch=False):
@@ -146,15 +147,12 @@ def page(name, i, w):
     return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 def card(im, rot):
     c = Image.new("RGBA", (im.width + 80, im.height + 80), (0, 0, 0, 0))
-    sh = Image.new("RGBA", c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([40, 50, im.width + 40, im.height + 50], fill=(0, 0, 0, 190))
+    sh = Image.new("RGBA", c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([40, 50, im.width + 40, im.height + 50], fill=(0, 0, 0, 80))
     c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); c.paste(im, (40, 40))
     return c.rotate(rot, expand=True, resample=Image.BICUBIC)
 def ink_bg():
-    yy = np.linspace(0, 1, 720)[:, None]; xx = np.linspace(0, 1, 1280)[None, :]
-    px = np.zeros((720, 1280, 3), np.float32)
-    glow = np.exp(-((xx - 0.85) ** 2 + (yy - 0.2) ** 2) * 3.5)
-    for ch in range(3): px[..., ch] = CINK[ch] + (CRED[ch] - CINK[ch]) * 0.35 * glow
-    return Image.fromarray(px.clip(0, 255).astype(np.uint8)).convert("RGBA")
+    """CGA off-white field with the official red wordmark, small, top-right"""
+    bg = Image.new("RGBA", (1280, 720), CCREAM + (255,)); m = mark(150); bg.alpha_composite(m, (1280 - m.width - 44, 28)); return bg
 def showcase(L, out, ov, cards):
     """cards: (image, x, y, appear_time, from_dx, from_dy). Cards are dealt onto the CGA ink background with a slow push-in."""
     bg = ink_bg(); ovl = Image.open(ov); n = int(L * FPS)
@@ -179,35 +177,38 @@ def showcase(L, out, ov, cards):
 def concept_cards():
     p1 = card(page("course-layout-and-syllabus", 0, 330), 7); p2 = card(page("course-layout-and-syllabus", 1, 330), -6)
     po = card(page("our-living-planet-outline", 0, 440), -2)
-    return [(p1, 40, 40, 0.0, -400, 0), (p2, 300, 70, 0.25, -400, 0), (po, 700, -20, 0.45, 500, 0)]
+    return [(p1, 40, 70, 0.0, -400, 0), (p2, 300, 100, 0.25, -400, 0), (po, 720, 60, 0.45, 500, 0)]
 def project_cards():
     names = [("project-guide-and-rubric", 0, 8), ("milestone-1-question-and-curiosity", 0, -5), ("milestone-3-investigation-and-evidence", 0, 4), ("final-project-submission", 0, -3)]
     out = []
     for j, (nm, pi, rot) in enumerate(names):
-        out.append((card(page(nm, pi, 320), rot), 20 + j * 268, 10 + (j % 2) * 40, 0.05 + j * 0.3, 0, 600))
+        out.append((card(page(nm, pi, 320), rot), 20 + j * 268, 90 + (j % 2) * 30, 0.05 + j * 0.3, 0, 600))
     return out
 
 def endcard(L, out):
-    RED = CRED; INK = CINK; GREY = (83, 96, 108)
-    base = Image.new("RGB", (1280, 720), CCREAM)
-    ft = ImageFont.truetype(FX, 96); fc = ImageFont.truetype(FX, 84); fs = ImageFont.truetype(FR, 34); fcr = ImageFont.truetype(FR, 17)
-    CR = "Footage via Wikimedia Commons: Flykit production, Adam Fish (CC BY 3.0); Ifremer (CC BY 4.0); Raysonho (CC0)."
+    """CGA closing: off-white field, large official wordmark top-left, black Mona Sans title, red CTA with white text"""
+    GREY = (90, 90, 90)
+    m = mark(330)
+    ft = ImageFont.truetype(FMONA, 92); fc = ImageFont.truetype(FMONA, 40); fs = ImageFont.truetype(FGEI, 30); fcr = ImageFont.truetype(FGEI, 15)
+    CR = "Footage: Wikimedia Commons (Flykit production, Adam Fish, CC BY 3.0; Ifremer, CC BY 4.0; Raysonho, CC0) and Pexels."
     n = int(L * FPS)
     proc = subprocess.Popen(["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", str(FPS), "-i", "-"] + ENC + [out],
                             stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    def mix(c, e): return tuple(int(246 + (v - 246) * e) for v in c)
-    def ctext(d, y, txt, f, c, dx=0):
-        w = d.textlength(txt, font=f); d.text(((1280 - w) / 2 + dx, y), txt, font=f, fill=c)
+    def mix(c, e): return tuple(int(b + (v - b) * e) for v, b in zip(c, CCREAM))
     for i in range(n):
         t = i / FPS
-        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.4))) ** 3
-        fr = base.copy(); d = ImageDraw.Draw(fr)
-        e = ease(0.0); ctext(d, 200, "Our Living Planet", ft, mix(INK, e), -int(60 * (1 - e)))
-        e = ease(0.2); d.rectangle([580, 336, 580 + int(120 * e), 341], fill=mix(RED, e))
-        e = ease(0.35); ctext(d, 362, "COMING SOON", fc, mix(RED, e), int(60 * (1 - e)))
-        e = ease(1.2); ctext(d, 482, "Connect ideas. Think scientifically. See your world differently.", fs, mix(INK, e))
-        e = ease(0.6); ctext(d, 680, CR, fcr, mix(GREY, e))
-        proc.stdin.write(fr.tobytes())
+        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.45))) ** 3
+        fr = Image.new("RGBA", (1280, 720), CCREAM + (255,))
+        e = ease(0.0); mm = m.copy(); mm.putalpha(mm.getchannel("A").point(lambda v: int(v * e))); fr.alpha_composite(mm, (70, 56))
+        d = ImageDraw.Draw(fr)
+        e = ease(0.15); d.text((70 - int(50 * (1 - e)), 250), "Our Living Planet", font=ft, fill=mix(CINK, e))
+        e = ease(0.9); d.text((72, 372), "Connect ideas. Think scientifically. See your world differently.", font=fs, fill=mix(CINK, e))
+        e = ease(0.4)
+        if e > 0:
+            w = d.textlength("Coming soon", font=fc)
+            d.rounded_rectangle([72, 450, 72 + w + 64, 524], 37, fill=mix(CRED, e)); d.text((104, 461), "Coming soon", font=fc, fill=mix((255, 255, 255), e) if e < 1 else (255, 255, 255))
+        e = ease(0.6); d.text((72, 676), CR, font=fcr, fill=mix(GREY, e))
+        proc.stdin.write(fr.convert("RGB").tobytes())
     proc.stdin.close(); proc.wait()
 
 # ---- build segments (video only) ----
