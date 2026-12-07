@@ -18,15 +18,14 @@ XF = 0.35  # transition length
 
 # key, kicker, headline, voice line, min seconds, source video
 SEG = [
- ("hook", "CRIMSON GLOBAL ACADEMY", "OUR LIVING PLANET", "¿Y si la ecología fuera trabajo de campo?" if ES else "What if ecology felt like fieldwork?", 3.2),
- ("concept", "EL CURSO" if ES else "THE COURSE", "ECOLOGÍA PRE-IGCSE" if ES else "PRE-IGCSE ECOLOGY", "Our Living Planet: ecología Pre-IGCSE en cuatro trimestres:" if ES else "Our Living Planet: pre-IGCSE ecology across four terms:", 0),
- ("l1", "TRIMESTRE 1 · TIERRA" if ES else "TERM 1 · LAND", "TERRESTRE" if ES else "TERRESTRIAL", "en tierra, un laboratorio 3D sobre la nieve," if ES else "on land, a 3D lab on melting snow,", 2.8),
- ("f1", "TRIMESTRE 2 · AGUA DULCE" if ES else "TERM 2 · FRESHWATER", "AGUA DULCE" if ES else "FRESHWATER", "en agua dulce, una tormenta en una cuenca," if ES else "in freshwater, a storm in a catchment,", 2.8),
- ("o1", "TRIMESTRE 3 · OCÉANO" if ES else "TERM 3 · OCEAN", "MARINO" if ES else "MARINE", "en el océano, sobrevivir en una charca," if ES else "in the ocean, rockpool survival,", 2.8),
- ("p1", "TRIMESTRE 4 · PLANETA Y PERSONAS" if ES else "TERM 4 · PLANET + PEOPLE", "SOCIEDAD" if ES else "HUMAN & SOCIETY", "y con las personas, el coste real de reutilizar." if ES else "and for people, the real cost of reuse.", 2.8),
- ("project", "PROYECTO" if ES else "PROJECT", "CINCO HITOS" if ES else "FIVE MILESTONES", "Luego, su propio proyecto en cinco hitos," if ES else "Then their own project, in five milestones,", 0),
- ("pdf", "RECURSOS CGA" if ES else "CGA RESOURCES", "GUÍAS Y RÚBRICAS" if ES else "GUIDES & RUBRICS", "con guías y rúbricas con la marca CGA." if ES else "with CGA-branded guides and rubrics.", 4.5),
- ("end", "", "", "Próximamente." if ES else "Coming soon.", 2.4),
+ ("hook", "A NEW COURSE", "OUR LIVING PLANET", "What shapes the life around you? How are forests, rivers, oceans and your choices connected?", 6.0),
+ ("concept", "THE COURSE", "SCIENCE, CONNECTED", "Our Living Planet brings together biology, geography, climate and environmental science.", 0),
+ ("l1", "TERM 1 · LAND", "TERRESTRIAL", "Through virtual Discovery Labs", 2.6),
+ ("f1", "TERM 2 · FRESHWATER", "FRESHWATER", "and hands-on investigations,", 2.6),
+ ("o1", "TERM 3 · OCEAN", "MARINE", "you'll explore extraordinary organisms", 2.6),
+ ("p1", "TERM 4 · PLANET + PEOPLE", "HUMAN & SOCIETY", "and changing environments,", 2.6),
+ ("project", "PROJECTS", "ONE PROJECT EACH TERM", "and follow your curiosity through one project each term.", 0),
+ ("end", "", "", "Our Living Planet. Connect ideas. Think scientifically. See your world differently.", 0),
 ]
 print("chars", sum(len(x[3]) for x in SEG))
 if "--count" in sys.argv: sys.exit()
@@ -47,9 +46,10 @@ else:
     asyncio.run(tts())
 
 BRANDED = "C:/Users/dugue/Documents/Claude/incubating-lab/assets/"
-DOCS = {"concept": "pdf/course-layout-and-syllabus.pdf", "l1": "pdf/l1-snowline-secrets.pdf", "f1": "pdf/f1-catchment-in-a-cloudburst.pdf",
+DOCS0 = {"concept": "pdf/course-layout-and-syllabus.pdf", "l1": "pdf/l1-snowline-secrets.pdf", "f1": "pdf/f1-catchment-in-a-cloudburst.pdf",
         "o1": "pdf/o1-rockpool-survival.pdf", "p1": "pdf/p1-the-reuse-reveal.pdf", "project": "pdf/milestone-1-question-and-curiosity.pdf",
         "hook": "trailer/olp-branded.png"}
+DOCS = {}  # no branded-resource overlays (Diego 2026-12-08)
 def docimg(k, w=250):
     f = BRANDED + DOCS[k]
     if f.endswith(".pdf"):
@@ -85,12 +85,12 @@ def clip(src, st, L, out, speed=1.0, ov=None, punch=False):
     sp = f"setpts=(PTS-STARTPTS)/{speed:.3f}," if speed > 1 else "setpts=PTS-STARTPTS,"
     zoom = "scale=1344:756,crop=1280:720:(in_w-1280)/2:(in_h-720)/2," if punch else ""
     if ov:
-        fc = (f"[0:v]{sp}fps={FPS},{zoom}scale=1280:720,tpad=stop_mode=clone:stop_duration=30[b];"
+        fc = (f"[0:v]{sp}fps={FPS},{zoom}scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,tpad=stop_mode=clone:stop_duration=30[b];"
               f"[1:v]format=rgba,fade=t=in:st=0.12:d=0.3:alpha=1[o];"
               f"[b][o]overlay=x='-220*pow(max(0\\,1-(t-0.12)/0.45)\\,3)':y=0,trim=duration={L}[v]")
         run(["ffmpeg", "-y", "-ss", f"{st:.2f}", "-i", src, "-loop", "1", "-i", ov, "-filter_complex", fc, "-map", "[v]", "-t", f"{L:.2f}"] + ENC + [out])
     else:
-        run(["ffmpeg", "-y", "-ss", f"{st:.2f}", "-i", src, "-vf", f"{sp}fps={FPS},{zoom}scale=1280:720,tpad=stop_mode=clone:stop_duration=30,trim=duration={L}", "-t", f"{L:.2f}"] + ENC + [out])
+        run(["ffmpeg", "-y", "-ss", f"{st:.2f}", "-i", src, "-vf", f"{sp}fps={FPS},{zoom}scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,tpad=stop_mode=clone:stop_duration=30,trim=duration={L}", "-t", f"{L:.2f}"] + ENC + [out])
 
 def pdf_scroll(L, out, ov):
     doc = pymupdf.open(f"{W}/guide.pdf")
@@ -133,43 +133,43 @@ def pdf_scroll(L, out, ov):
     proc.stdin.close(); proc.wait()
 
 def endcard(L, out):
-    RED = (215, 25, 32); INK = (22, 27, 34)
+    RED = (215, 25, 32); INK = (22, 27, 34); GREY = (110, 110, 110)
     base = Image.new("RGB", (1280, 720), (246, 242, 235))
-    doc = docimg("hook", 330)
-    fk = ImageFont.truetype(FB, 26); ft = ImageFont.truetype(FX, 70); fc = ImageFont.truetype(FX, 74 if ES else 92); fs = ImageFont.truetype(FR, 32)
+    ft = ImageFont.truetype(FX, 96); fc = ImageFont.truetype(FX, 84); fs = ImageFont.truetype(FR, 34); fcr = ImageFont.truetype(FR, 17)
+    CR = "Footage via Wikimedia Commons: Flykit production, Adam Fish (CC BY 3.0); Ifremer (CC BY 4.0); Raysonho (CC0)."
     n = int(L * FPS)
     proc = subprocess.Popen(["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", str(FPS), "-i", "-"] + ENC + [out],
                             stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     def mix(c, e): return tuple(int(246 + (v - 246) * e) for v in c)
+    def ctext(d, y, txt, f, c, dx=0):
+        w = d.textlength(txt, font=f); d.text(((1280 - w) / 2 + dx, y), txt, font=f, fill=c)
     for i in range(n):
         t = i / FPS
-        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.35))) ** 3
-        fr = base.copy().convert("RGBA")
-        e = ease(0.05); fr.alpha_composite(doc, (1280 - doc.width - 40 + int(300 * (1 - e)), 360 - doc.height // 2))
-        d = ImageDraw.Draw(fr)
-        e = ease(0.0); d.text((80 - int(50 * (1 - e)), 170), "CRIMSON GLOBAL ACADEMY", font=fk, fill=mix(RED, e))
-        d.rectangle([80, 214, 80 + int(120 * e), 219], fill=mix(RED, e))
-        e = ease(0.1); d.text((80 - int(60 * (1 - e)), 240), "Our Living Planet", font=ft, fill=mix(INK, e))
-        e = ease(0.25); d.text((78 - int(70 * (1 - e)), 330), "PRÓXIMAMENTE" if ES else "COMING SOON", font=fc, fill=mix(RED, e))
-        e = ease(0.4); d.text((82, 450), "Recursos con la marca CGA" if ES else "CGA-branded course resources", font=fs, fill=mix(INK, e))
-        proc.stdin.write(fr.convert("RGB").tobytes())
+        def ease(t0): return 1 - (1 - min(1, max(0, (t - t0) / 0.4))) ** 3
+        fr = base.copy(); d = ImageDraw.Draw(fr)
+        e = ease(0.0); ctext(d, 200, "Our Living Planet", ft, mix(INK, e), -int(60 * (1 - e)))
+        e = ease(0.2); d.rectangle([580, 336, 580 + int(120 * e), 341], fill=mix(RED, e))
+        e = ease(0.35); ctext(d, 362, "COMING SOON", fc, mix(RED, e), int(60 * (1 - e)))
+        e = ease(1.2); ctext(d, 482, "Connect ideas. Think scientifically. See your world differently.", fs, mix(INK, e))
+        e = ease(0.6); ctext(d, 680, CR, fcr, mix(GREY, e))
+        proc.stdin.write(fr.tobytes())
     proc.stdin.close(); proc.wait()
 
 # ---- build segments (video only) ----
+STOCK = "C:/Users/dugue/AppData/Local/Temp/claude/s/284935320743/scratchpad/stock"
 LABS = ("l1", "o1", "f1", "p1")
 def srcinfo(k):
     f = f"{W}/r_{k}.webm"; d = dur(f)
     return (f, d - 8.5, 8.0) if k in LABS else (f, 2.4, d - 2.8)
 vids, lens = [], []
 for k, kick, head, _, mn in SEG:
-    vd = dur(f"{W}/v_{k}.mp3"); L = round(max(vd + (0.2 if k == 'end' else 0.5), mn), 2)
+    vd = dur(f"{W}/v_{k}.mp3"); L = round(max(vd + (1.0 if k == 'end' else 0.5), mn), 2)
     out = f"{W}/s_{k}.mp4"
     if k == "hook":
-        cuts, picks = [], [("o1", 0.55), ("f1", 0.3), ("l1", 0.6), ("f1", 0.85), ("o1", 0.15)]
+        cuts, picks = [], [("forest", 20), ("river", 8), ("ocean", 2), ("people", 12)]
         per = L / len(picks)
-        for j, (sk, frac) in enumerate(picks):
-            f, st, win = srcinfo(sk)
-            cf = f"{W}/h{j}.mp4"; clip(f, st + win * frac, per, cf, speed=1.6, punch=True); cuts.append(cf)
+        for j, (sk, st) in enumerate(picks):
+            cf = f"{W}/h{j}.mp4"; clip(f"{STOCK}/{sk}.webm", st, per, cf); cuts.append(cf)
         with open(f"{W}/hl.txt", "w") as fh:
             for c in cuts: fh.write("file '" + c + "'" + chr(10))
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/hl.txt", "-c", "copy", f"{W}/hook_raw.mp4"])
@@ -259,3 +259,4 @@ run(["ffmpeg", "-y", "-i", f"{W}/cut.mp4", "-i", f"{W}/voice.wav", "-i", f"{W}/m
      "[v1][dm]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2[a]",
      "-map", "[vs]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT])
 print("done", OUT, round(dur(OUT), 1))
+
