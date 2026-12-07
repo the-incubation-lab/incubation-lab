@@ -12,18 +12,19 @@ FB = "C:/Windows/Fonts/segoeuib.ttf"; FR = "C:/Windows/Fonts/segoeui.ttf"; FX = 
 if not os.path.exists(FX): FX = FB
 VOICE = "es-ES-AlvaroNeural" if ES else "en-GB-RyanNeural"
 TITLE = "Our Living Planet"
-GOLD = (242, 178, 36)
+CRED = (221, 4, 38); CINK = (21, 27, 35); CCREAM = (246, 244, 237)  # CGA palette, sampled from the branded PDFs
+GOLD = CRED
 FPS = 30
 XF = 0.35  # transition length
 
 # key, kicker, headline, voice line, min seconds, source video
 SEG = [
  ("hook", "A NEW COURSE", "OUR LIVING PLANET", "What shapes the life around you? How are forests, rivers, oceans and your choices connected?", 6.0),
- ("concept", "THE COURSE", "SCIENCE, CONNECTED", "Our Living Planet brings together biology, geography, climate and environmental science.", 0),
- ("l1", "TERM 1 · LAND", "TERRESTRIAL", "Through virtual Discovery Labs", 2.6),
- ("f1", "TERM 2 · FRESHWATER", "FRESHWATER", "and hands-on investigations,", 2.6),
- ("o1", "TERM 3 · OCEAN", "MARINE", "you'll explore extraordinary organisms", 2.6),
- ("p1", "TERM 4 · PLANET + PEOPLE", "HUMAN & SOCIETY", "and changing environments,", 2.6),
+ ("concept", "CRIMSON GLOBAL ACADEMY", "SCIENCE, CONNECTED", "Our Living Planet brings together biology, geography, climate and environmental science.", 0),
+ ("l1", "DISCOVERY LAB · LAND", "VIRTUAL LABS", "Through virtual Discovery Labs", 2.6),
+ ("f1", "HANDS-ON", "FIELD INVESTIGATIONS", "and hands-on investigations,", 2.6),
+ ("o1", "DISCOVERY LAB · OCEAN", "MARINE LIFE", "you'll explore extraordinary organisms", 2.6),
+ ("p1", "PLANET + PEOPLE", "CHANGING ENVIRONMENTS", "and changing environments,", 2.6),
  ("project", "PROJECTS", "ONE SCIENTIFIC PROJECT", "and follow your curiosity through one project, completed using the scientific method.", 0),
  ("end", "", "", "Our Living Planet. Connect ideas. Think scientifically. See your world differently.", 0),
 ]
@@ -71,7 +72,7 @@ def overlay(kicker, head, path, big=False, key=None):
     tw = d.textlength(kicker, font=fk)
     y0 = 520 if big else 560
     d.rounded_rectangle([56, y0, 56 + tw + 36, y0 + 40], radius=20, fill=GOLD + (255,))
-    d.text((74, y0 + 5), kicker, font=fk, fill=(25, 20, 10))
+    d.text((74, y0 + 5), kicker, font=fk, fill=(255, 255, 255))
     d.rectangle([56, y0 + 56, 62, y0 + 56 + (104 if big else 72)], fill=GOLD + (255,))
     d.text((80, y0 + 52), head, font=fh, fill=(0, 0, 0, 150))
     d.text((76, y0 + 48), head, font=fh, fill=(255, 255, 255))
@@ -132,9 +133,63 @@ def pdf_scroll(L, out, ov):
         proc.stdin.write(fr.convert("RGB").tobytes())
     proc.stdin.close(); proc.wait()
 
+A = BRANDED + "pdf/"
+def page(name, i, w):
+    """render a branded PDF page, removing the small header line that says Pre-IGCSE"""
+    d = pymupdf.open(A + name + ".pdf"); pg = d[i]
+    for b in pg.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            for sp in l["spans"]:
+                if "IGCSE" in sp["text"].upper() and sp["bbox"][1] < 60: pg.add_redact_annot(pymupdf.Rect(sp["bbox"]), fill=False)
+    pg.apply_redactions()
+    z = w / pg.rect.width; pix = pg.get_pixmap(matrix=pymupdf.Matrix(z, z))
+    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+def card(im, rot):
+    c = Image.new("RGBA", (im.width + 80, im.height + 80), (0, 0, 0, 0))
+    sh = Image.new("RGBA", c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([40, 50, im.width + 40, im.height + 50], fill=(0, 0, 0, 190))
+    c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); c.paste(im, (40, 40))
+    return c.rotate(rot, expand=True, resample=Image.BICUBIC)
+def ink_bg():
+    yy = np.linspace(0, 1, 720)[:, None]; xx = np.linspace(0, 1, 1280)[None, :]
+    px = np.zeros((720, 1280, 3), np.float32)
+    glow = np.exp(-((xx - 0.85) ** 2 + (yy - 0.2) ** 2) * 3.5)
+    for ch in range(3): px[..., ch] = CINK[ch] + (CRED[ch] - CINK[ch]) * 0.35 * glow
+    return Image.fromarray(px.clip(0, 255).astype(np.uint8)).convert("RGBA")
+def showcase(L, out, ov, cards):
+    """cards: (image, x, y, appear_time, from_dx, from_dy). Cards are dealt onto the CGA ink background with a slow push-in."""
+    bg = ink_bg(); ovl = Image.open(ov); n = int(L * FPS)
+    proc = subprocess.Popen(["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", str(FPS), "-i", "-"] + ENC + [out],
+                            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for i in range(n):
+        t = i / FPS; fr = bg.copy()
+        for im, x, y, t0, fx, fy in cards:
+            e = 1 - (1 - min(1, max(0, (t - t0) / 0.55))) ** 3
+            if e <= 0: continue
+            c = im if e >= 1 else im.copy()
+            if e < 1: c.putalpha(c.getchannel("A").point(lambda v: int(v * min(1, e * 1.6))))
+            fr.alpha_composite(c, (int(x + fx * (1 - e)), int(y + fy * (1 - e))))
+        z = 1 + 0.05 * t / L
+        if z > 1:
+            W2, H2 = int(1280 * z), int(720 * z)
+            fr = fr.resize((W2, H2), Image.BILINEAR).crop(((W2 - 1280) // 2, (H2 - 720) // 2, (W2 - 1280) // 2 + 1280, (H2 - 720) // 2 + 720))
+        a = min(1, max(0, (t - 0.12) / 0.3)); o2 = ovl.copy(); o2.putalpha(o2.getchannel("A").point(lambda v: int(v * a)))
+        fr.alpha_composite(o2)
+        proc.stdin.write(fr.convert("RGB").tobytes())
+    proc.stdin.close(); proc.wait()
+def concept_cards():
+    p1 = card(page("course-layout-and-syllabus", 0, 330), 7); p2 = card(page("course-layout-and-syllabus", 1, 330), -6)
+    po = card(page("our-living-planet-outline", 0, 440), -2)
+    return [(p1, 40, 40, 0.0, -400, 0), (p2, 300, 70, 0.25, -400, 0), (po, 700, -20, 0.45, 500, 0)]
+def project_cards():
+    names = [("project-guide-and-rubric", 0, 8), ("milestone-1-question-and-curiosity", 0, -5), ("milestone-3-investigation-and-evidence", 0, 4), ("final-project-submission", 0, -3)]
+    out = []
+    for j, (nm, pi, rot) in enumerate(names):
+        out.append((card(page(nm, pi, 320), rot), 20 + j * 268, 10 + (j % 2) * 40, 0.05 + j * 0.3, 0, 600))
+    return out
+
 def endcard(L, out):
-    RED = (215, 25, 32); INK = (22, 27, 34); GREY = (110, 110, 110)
-    base = Image.new("RGB", (1280, 720), (246, 242, 235))
+    RED = CRED; INK = CINK; GREY = (83, 96, 108)
+    base = Image.new("RGB", (1280, 720), CCREAM)
     ft = ImageFont.truetype(FX, 96); fc = ImageFont.truetype(FX, 84); fs = ImageFont.truetype(FR, 34); fcr = ImageFont.truetype(FR, 17)
     CR = "Footage via Wikimedia Commons: Flykit production, Adam Fish (CC BY 3.0); Ifremer (CC BY 4.0); Raysonho (CC0)."
     n = int(L * FPS)
@@ -179,6 +234,8 @@ for k, kick, head, _, mn in SEG:
              "-map", "[v]"] + ENC + [out])
     elif k == "pdf":
         overlay(kick, head, f"{W}/o_{k}.png"); pdf_scroll(L, out, f"{W}/o_{k}.png")
+    elif k in ("concept", "project"):
+        overlay(kick, head, f"{W}/o_{k}.png"); showcase(L, out, f"{W}/o_{k}.png", concept_cards() if k == "concept" else project_cards())
     elif k == "end":
         endcard(L, out)
     else:
