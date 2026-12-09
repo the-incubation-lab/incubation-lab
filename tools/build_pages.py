@@ -241,6 +241,8 @@ LABS_T1 = [
   "t":{"en":"Pollinator Pit Stop","es":"Parada de polinizadores"},"q":{"en":"How does flower-patch arrangement affect pollinator visits in a fixed observation period?","es":"¿Cómo afecta la disposición de un parche de flores a las visitas de polinizadores en un periodo fijo de observación?"}},
  {"n":6,"slug":"h3-the-quiet-visitor-watch","kind":"hands","code":"H3","art":"watch","pdf":"h3-the-quiet-visitor-watch.pdf",
   "t":{"en":"The Quiet Visitor Watch","es":"La vigilancia del visitante silencioso"},"q":{"en":"Which visitors use a flowering patch during equal observation periods?","es":"¿Qué visitantes usan un parche de flores durante periodos de observación iguales?"}},
+ {"n":7,"slug":"fw1-five-living-neighbours","kind":"hands","code":"FW1","art":"watch","live":True,"photo":"students",
+  "t":{"en":"Five Living Neighbours (fieldwork)","es":"Cinco vecinos vivos (trabajo de campo)"},"q":{"en":"Go outside, find five living things in your garden or a local park, research them at home and share a 1-minute video.","es":"Sal afuera, encuentra cinco seres vivos en tu jardín o en un parque, investígalos en casa y comparte un vídeo de 1 minuto."}},
 ]
 
 LABS_T2 = [
@@ -796,6 +798,8 @@ def laboratory():
 
 def lab_media(tn, l):
     shot = os.path.join(BASE, "assets", "shots", l["slug"] + ".jpg")
+    if l.get("photo"):
+        return f'<div class="olp-media"><img class="olp-shot" src="../../../../assets/photos/{l["photo"]}.jpg" alt="" loading="lazy"><span class="olp-live">{T("Fieldwork", "Trabajo de campo")}</span></div>'
     if l.get("live") and os.path.exists(shot):
         return f'<div class="olp-media"><img class="olp-shot" src="../../../../assets/shots/{l["slug"]}.jpg" alt="{T("Screenshot of the virtual lab", "Captura del laboratorio virtual")}" loading="lazy"><span class="olp-live">{T("Virtual lab", "Laboratorio virtual")}</span></div>'
     if l.get("live"):
